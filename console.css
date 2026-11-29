@@ -7,7 +7,7 @@
   --c-ink-2: #4f5856;
   --c-muted: #6c7578;
   --c-rule: #dcd9d2;
-  --c-card: #ece9e1;
+  --c-card: #f3eee5;
   --c-panel: #a9b5aa;
   --c-panel-2: #8d9b90;
   --c-panel-3: #5b6a68;
@@ -42,7 +42,7 @@
   --c-ground: #f7f4ec;
   --c-console-inscription: #f7f4ec;
   --c-focus: #c8a23c;
-  --c-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --c-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 body.quarto-dark {
   --c-ink: #e6e9ed;
@@ -51,7 +51,7 @@ body.quarto-dark {
   --c-part-research: #c76d7f;
   --c-part-reference: #9aaebb;
   --c-rule: #2b333c;
-  --c-card: #1d232b;
+  --c-card: #303030;
   --c-panel: #6f7d74;
   --c-panel-2: #566359;
   --c-panel-3: #38443f;
@@ -87,9 +87,10 @@ body:has(.console-page) #title-block-header { display: none; }   /* the title li
 #bubble:has(#readout[data-preview="1"]) .bubble-shape { stroke: var(--c-mustard); }
 #bubble foreignObject { pointer-events: none; }
 #bubble a, #bubble button { pointer-events: auto; }
-#bubble-home { display: flow-root; font-family: Montserrat, Questrial, sans-serif; color: var(--c-ink); }
+#bubble-home { display: flow-root; color: var(--c-ink); }
 
 .console-readout {
+  font-family: "Source Sans 3", sans-serif;
   background: var(--c-card);
   border: 1px solid var(--c-rule);
   border-radius: 6px;
@@ -98,7 +99,7 @@ body:has(.console-page) #title-block-header { display: none; }   /* the title li
 }
 .console-readout[data-preview="1"] { border-color: var(--c-mustard); }
 .console-readout .eyebrow {
-  font-family: var(--c-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+  font-family: var(--c-mono); font-size: 12px; line-height: calc(1em + 2px); letter-spacing: 0.08em; text-transform: uppercase;
   color: var(--c-muted); display: flex; align-items: center; gap: 10px; margin-bottom: 6px;
 }
 .console-readout .eyebrow i {
@@ -106,10 +107,10 @@ body:has(.console-page) #title-block-header { display: none; }   /* the title li
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--dot, var(--c-mustard)) 25%, transparent);
 }
 .console-readout h1, .console-readout h2 {
-  font-size: 1.45rem; line-height: 1.2; margin: 0 0 8px; padding: 0; border: 0; text-wrap: balance; color: var(--c-ink);
+  font-size: 1.45rem; line-height: 1.2; margin: 0 0 8px; padding: 0; border: 0; text-wrap: balance; color: var(--dss-heading-color);
 }
 .console-readout h2 .n { color: var(--c-mustard); margin-right: 0.35em; }
-.console-readout p { margin: 0 0 6px; color: var(--c-ink-2); }
+.console-readout p { font-family: Literata, Georgia, serif; margin: 0 0 6px; color: var(--dss-reading-color); }
 .console-readout .intro p.how b { color: var(--c-ink); font-weight: 600; }
 .console-readout .main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; }
 .console-readout .main p { flex: 1 1 40ch; }
@@ -119,7 +120,7 @@ body:has(.console-page) #title-block-header { display: none; }   /* the title li
 .console-readout .overview-back {
   display: inline-block; margin: 0 0 8px; padding: 2px 0; min-height: 24px;
   border: 0; background: transparent; color: var(--c-ink-2); cursor: pointer;
-  font: inherit; font-size: 13px; line-height: 1.4; text-decoration: underline;
+  font: inherit; font-size: 14.5px; line-height: 1.4; text-decoration: underline;
   text-underline-offset: 3px;
 }
 .console-readout .overview-back:hover { color: var(--c-ink); }
@@ -134,17 +135,17 @@ body:has(.console-page) #title-block-header { display: none; }   /* the title li
   .console-page .companion-links [aria-hidden] { display: none; }
 }
 @media (max-width: 760px) {
-  .console-readout .overview-back { min-height: 44px; font-size: .85rem; }
+  .console-readout .overview-back { min-height: 44px; font-size: calc(.85rem + 1.5px); }
 }
 /* in the bubble: no card, and sizes set for the drawing's scale */
 #bubble .console-readout { background: none; border: 0; border-radius: 0; padding: 0; margin: 0; }
 #bubble .console-readout h1 { font-size: 26px; line-height: 1.15; margin: 0 0 12px; font-weight: 600; }
 #bubble .console-readout h2 { font-size: 22px; line-height: 1.2; margin: 0 0 8px; }
-#bubble .console-readout p { font-size: 15.5px; line-height: 1.45; margin: 0 0 12px; }
+#bubble .console-readout p { font-size: 16.5px; line-height: 1.38; margin: 0 0 12px; }
 #bubble .console-readout .intro p.how { border-top: 1px solid var(--c-rule); padding-top: 11px; margin: 0; }
 #bubble .console-readout .main { display: block; }
 #bubble .console-readout .main p { margin: 0 0 8px; }
-#bubble .console-readout .go { font-size: 15px; }
+#bubble .console-readout .go { font-size: 16.5px; }
 #bubble .console-readout .hint { font-size: 13px; margin-top: 4px; }
 .console-legend {
   display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; padding-left: 2px;
@@ -164,7 +165,7 @@ body:has(.console-page) #title-block-header { display: none; }   /* the title li
 .hot.on .lamp, .hot:hover .lamp { fill: var(--c-mustard-2); filter: drop-shadow(0 0 5px var(--c-glow)); }
 .hot.on .glow, .hot:hover .glow { filter: drop-shadow(0 0 5px var(--c-glow)); }
 .lbl { font-family: var(--c-mono); font-size: 12px; fill: var(--c-label); letter-spacing: 0.02em; pointer-events: none; }
-.eng { font-family: Questrial, Montserrat, sans-serif; font-size: 12.5px; letter-spacing: 0.16em; fill: var(--c-label); opacity: 0.8; pointer-events: none; }
+.eng { font-family: "Source Sans 3", sans-serif; font-size: 12.5px; letter-spacing: 0.16em; fill: var(--c-label); opacity: 0.8; pointer-events: none; }
 .tiny { font-family: var(--c-mono); font-size: 9px; fill: var(--c-ink); pointer-events: none; }
 .tag { font-family: var(--c-mono); font-size: 7px; font-weight: 600; letter-spacing: 0.06em; fill: var(--c-label); opacity: 0.8; pointer-events: none; }
 .scr { font-family: var(--c-mono); font-size: 7.5px; fill: var(--c-phosphor); pointer-events: none; }
@@ -256,17 +257,20 @@ body.quarto-dark {
 .sequence-actions .go { justify-self: start; }
 .sequence-preview {
   width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer;
-  text-align: right; font: inherit; font-size: .9rem; font-weight: 600;
+  text-align: right; font: inherit; font-size: calc(.9rem + 1.5px); font-weight: 600;
   color: var(--c-sequence); text-decoration: underline; text-underline-offset: 3px;
 }
 .sequence-preview:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-#bubble .sequence-preview { font-size: 14px; }
+#bubble .sequence-actions { margin-top: 4px; }
+#bubble .sequence-preview { font-size: 15.5px; }
 .how-phone { display: none; }
 @media (max-width: 760px) {
   .how-diagram { display: none; }
   .how-phone { display: block; }
   .console-readout .intro .how-phone { margin-top: 12px; border-top: 1px solid var(--c-rule); padding-top: 11px; }
   .console-readout { container-type: inline-size; }
+  .console-readout p { font-size: 17px; line-height: 1.55; }
+  .console-readout .go { font-size: calc(1rem + 1.5px); }
   .sequence-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; }
   .sequence-actions a, .sequence-preview {
     display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap;
