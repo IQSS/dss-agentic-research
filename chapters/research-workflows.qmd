@@ -42,7 +42,7 @@ For an existing analysis, ask the agent to identify those steps within the curre
 
 Once the analysis has independently runnable steps, ask the agent to save commands for the tasks you expect to repeat. You should be able to request a figure, rerun an analysis, or rebuild the project without reconstructing the sequence of scripts each time.
 
-[`just`](https://just.systems/) is a *command runner*: it lets you give names to commands used in a project. The agent writes these definitions, called *recipes*, in a plain-text file named `justfile`. A recipe can run one script or several commands in sequence. For example, the agent could create these recipes:
+[`just`](https://just.systems/) is a *command runner*: it lets you give names to commands used in a project. The agent writes these definitions, called *recipes*, in a plain-text file named `justfile`. A recipe can run one script or several commands in sequence. The [example project](#example-project) uses `just analysis` for the fit and contrasts and `just simulation 400` for its original simulation. For another project, the agent could define these recipes:
 
 | Command | What the agent configures it to do |
 |:------------------|:------------------------------------------------------|
@@ -95,7 +95,7 @@ When you try an alternative analysis on the study data, ask the agent to record 
 
 ## Run jobs while you're away {#unattended-jobs}
 
-A project may require many independent model fits or simulation runs. A *job* is one such task, run by a command. Running them all at once can overwhelm your computer; starting each one manually leaves the tasks idle between jobs. Ask the agent to prepare the commands and submit them to a job queue.
+A project may require many independent model fits or simulation runs. A *job* is one such task, run by a command. Running them all at once can overwhelm your computer; starting each one manually leaves the computer idle between jobs. Ask the agent to prepare the commands and submit them to a job queue.
 
 [`pueue`](https://iqss.github.io/dss-agentic-toolkit/chapters/job-queues.html) is a tool for creating and managing job queues on your computer. It starts waiting jobs automatically as running jobs finish. Once the jobs are submitted, `pueue` can keep them running after the agent conversation ends.
 

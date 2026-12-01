@@ -95,7 +95,7 @@ This glossary explains the technical terms used throughout the guide, including 
 ## D {#glossary-d .unnumbered .unlisted}
 
 ::: {#term-decision-rule}
-*Decision rule.* A specified rule for drawing a conclusion from results, such as reporting evidence of an effect when an interval excludes zero. Simulation can assess how often the rule reaches the intended or mistaken conclusion. [Known-truth checks](#calibration-example).
+*Decision rule.* A specified rule for drawing a conclusion from results, such as reporting evidence of an effect when an interval excludes zero. Simulation can assess how often the rule reaches the intended or mistaken conclusion. [Known-truth checks](#simulation-repetitions).
 :::
 
 ::: {#term-deny-rule}

@@ -65,7 +65,7 @@ Before sharing, have the agent review the proposed files for confidential materi
 
 <!-- prompt:review-deposit -->
 ::: {#request-review-deposit .prompt}
-> Review the exact contents of `archive/` proposed for sharing against the manuscript, reproduction report, and sharing requirements. Identify confidential material, credentials, personal paths, missing files, and incomplete access instructions, including in any supplied version history. Check contributors, licenses, AI disclosure, and the manuscript version. Explain how proposed exclusions affect reproduction. Propose corrections without uploading, deleting files, or rewriting history.
+> Review the exact contents of `archive/` proposed for sharing against the manuscript, reproduction report, and sharing requirements. Identify confidential material, credentials, personal paths, missing files, and incomplete access instructions, including in any supplied version history. In approved storage, inspect saved statistical model fits or individual LLM responses used in the analysis for records or quoted passages. Flag restricted files for a permitted summary or instructions for recreating them. Check contributors, licenses, AI disclosure, and the manuscript version. Explain how proposed exclusions affect reproduction. Propose corrections without uploading, deleting files, or rewriting history.
 :::
 <!-- /prompt:review-deposit -->
 

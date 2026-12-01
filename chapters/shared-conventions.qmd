@@ -27,7 +27,7 @@ For example, your global `DESIGN.md` might specify the typefaces and colors you 
 
 ## Organize detailed guidance by subject {#specialist-conventions}
 
-The global `CLAUDE.md` acts as a hub: it holds shared defaults and gives the agent paths to specialist files, with instructions on when to read them. Keep the global instruction file and its specialist files current by revising rules in place and updating inventories when tools or project locations change. Give each specialist file a clear purpose. The following examples cover common research needs; add the files that are useful to your work.
+Your main instructions file (`CLAUDE.md` or `AGENTS.md`) holds shared defaults and gives the agent paths to specialist files, with instructions on when to read them. Keep the global instruction file and its specialist files current by revising rules in place and updating inventories when tools or project locations change. Give each specialist file a clear purpose. The following examples cover common research needs; add the files that are useful to your work.
 
 | Global file | When to consult it | Example content |
 |:---------------------|:-------------------------|:---------------------------------------------------|
@@ -36,7 +36,7 @@ The global `CLAUDE.md` acts as a hub: it holds shared defaults and gives the age
 | `MODELING.md` | Planning, fitting, or checking statistical models. | Specify the estimand; use the required simulation checks and uncertainty summaries. |
 | `WRITING.md` | Drafting or editing prose. | State the point directly, define unfamiliar terms, and remove repeated explanations. |
 | `DESIGN.md` | Building a website or preparing a slide deck. | Use consistent typefaces, colors, heading styles, and page or slide layouts across projects. |
-| `TOOLCHAIN.md` | Adding or troubleshooting software. | Available tools, their configurations, and how they are maintained. |
+| `TOOLCHAIN.md` | Choosing, using, or maintaining software tools. | Available tools, their configurations, and how they are maintained. |
 | `WORKSPACE.md` | Finding a project or shared input. | Project purposes, folder locations, and dependencies between projects. |
 
 Start with the conventions you repeatedly explain. Separate a topic when its detail makes the global instruction file hard to read. For instance, a manuscript edit needs the writing guidance but may not need several pages of statistical conventions. These filenames do not cause the agent to load their contents automatically; the main instructions (see below) must point to them.

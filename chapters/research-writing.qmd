@@ -84,7 +84,7 @@ For an approved analysis change, have the agent preserve the original results, u
 
 ## Use the same results for a talk {#use-results-for-a-talk}
 
-Ask for an outline with one main claim per slide and the supporting saved figure or result. Review the argument and audience fit before generating a deck. Use the same result-to-source links as the manuscript, and check the final slides after revisions. The companion toolkit's [Chapter 11: Generate documents from research outputs: Quarto and Pandoc](https://iqss.github.io/dss-agentic-toolkit/chapters/research-documents.html) covers output formats.
+Ask for an outline with one main claim per slide and the supporting saved figure or result. Review the argument and audience fit before generating a deck. Use the same result-to-source links as the manuscript, and check the final slides after revisions.
 
 ## Report how AI was used {#describe-ai-use-accurately}
 

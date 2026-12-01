@@ -16,14 +16,14 @@ Suppose you need to change the labels on a figure. You can ask the agent to edit
 2. Sign in with the account you intend to use for research.
 
 ::: {.guide-note}
-**Harvard.** Request a license through [HUIT’s `Claude` page](https://www.huit.harvard.edu/claude), using the form for your school or unit. Sign in with that account for your Harvard research.
+**Harvard.** Request a license through [HUIT’s `Claude` page](https://www.huit.harvard.edu/claude), using the form for your school or unit. Once your license is active, sign in to Claude with your Harvard account.
 :::
 
 ## Find your way around
 
-The app opens in the `Claude` tab, which handles general tasks using tools mainly in the cloud. Each time you open the app, switch to `Code` using the `</>` button near the top of the sidebar.
+Open `Code` using the `</>` button near the top of the sidebar if it is not already selected.
 
-In the `Code` tab, open the environment menu beside the project folder and make sure `This computer` is selected under `Local`. This lets the agent use the files and software on your Mac. If you choose an environment under `Cloud`, the agent can work on a copy of your project files on Anthropic’s servers. Use a [cloud environment](https://code.claude.com/docs/en/claude-code-on-the-web) only if your project permits those files to be stored there.
+In the `Code` tab, open the environment menu beside the project folder and make sure `This computer` is selected under `Local`. This lets the agent use the files and software on your Mac. If you choose an environment under `Cloud`, the agent works with the selected repository on Anthropic’s servers. Use a [cloud environment](https://code.claude.com/docs/en/claude-code-on-the-web) only if your project permits those files to be stored there.
 
 Even with `This computer` selected, the LLM runs on Anthropic’s servers. When the agent supplies project content to the LLM, it sends that information to Anthropic. [Chapter 3: Know where your data goes](#research-limits) explains what this means for your research data.
 

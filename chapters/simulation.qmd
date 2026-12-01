@@ -14,7 +14,7 @@ In the heat-and-birthweight example ([Chapter 10: The example research project](
 
 Build on the smoke test in [Chapter 13: Build a modular analysis workflow](#research-workflows). Ask the agent to generate a small synthetic dataset with the variables and formats the code expects, then run it through the complete workflow. For the birthweight example, that means preparing the analysis data, fitting the statistical model, calculating contrasts, and producing the required tables and figures. Have the agent fix errors, missing outputs, and failures between steps before repeating the run.
 
-Synthetic data also let the agent exercise conditions the code needs to handle. For example, it can insert missing birthweights to check that the code applies the prescribed exclusion rule. These functional checks establish whether the code completes the required steps for the supplied inputs. Assessing the estimator's statistical properties requires repeated datasets with known truth.
+Synthetic data also let the agent exercise conditions the code needs to handle. For example, it can insert missing birthweights to check that the analysis stops when a birthweight is missing. These functional checks establish whether the code completes the required steps for the supplied inputs. Assessing the estimator's statistical properties requires repeated datasets with known truth.
 
 ## Choose the scenarios for evaluating the estimator {#calibration-example}
 
@@ -53,7 +53,7 @@ The [project download](resources/heat-birthweight.zip) contains generator code, 
 
 Within each scenario, have the agent repeatedly generate a dataset, run the prescribed analysis, and save the estimates, uncertainty intervals, and any failures. Have it use a different random seed for each repetition and record the seed even if the analysis fails. With that seed, the same code can generate the same dataset again so you can investigate a failure or an unexpected estimate. The estimator stays unchanged throughout that evaluation. A single estimate can differ from the truth through sampling variation; repeated datasets show how the method behaves across those variations.
 
-![](figures/known-answer-check.svg){#fig-known-answer-check .tall fig-alt="A simulation specification sets scenarios and acceptance criteria. Within each scenario, repeatedly generate data, run the prescribed analysis, and save results. Independently calculated true quantities feed the evaluation. Confidence intervals and summaries of bias, coverage, power, and false positives reveal performance across scenarios; crosses mark values outside the displayed criteria."}
+![](figures/known-answer-check.svg){#fig-known-answer-check .tall fig-alt="A simulation specification sets scenarios and acceptance criteria. Within each scenario, repeatedly generate data, run the prescribed analysis, and save results. Independently calculated true quantities feed the evaluation. Confidence intervals and summaries of bias, coverage, power, and false positives reveal performance across scenarios; crosses mark missed criteria and question marks indicate that Monte Carlo uncertainty overlaps a cutoff."}
 
 Agree on the performance measures before launching the repetitions. Ask the agent to propose measures suited to the quantities being estimated and any decision rules the study will use. The table below summarizes common choices.
 
@@ -66,11 +66,21 @@ Agree on the performance measures before launching the repetitions. Ask the agen
 | Power and false-positive rate | How often a specified decision rule detects an effect when one exists, or declares one when none exists. |
 | Failure rate | How often the analysis fails to produce an estimate or interval. |
 
-With a finite number of repetitions, running the same simulation with new random draws can give a different estimate of coverage. This variation is called *Monte Carlo error*. With 400 independent repetitions and estimated coverage near 95 percent, the *Monte Carlo standard error* is about 1.1 percentage points. More repetitions reduce this standard error. Have the agent choose enough repetitions to distinguish differences that matter for the methodological decision and report the remaining uncertainty.
+With a finite number of repetitions, running the same simulation with new random draws can give a different estimate of coverage. This variation is called *Monte Carlo error*. With 400 independent repetitions and estimated coverage near 95 percent, the *Monte Carlo standard error* is about 1.1 percentage points. More repetitions reduce this standard error. Have the agent choose enough repetitions to distinguish differences that matter for the methodological decision and report the remaining uncertainty. For example, if the false-positive rate is near 5%, the approximate 95% margin of error changes as follows.
+
+::: {.full-width-table}
+| Independent repetitions | Margin of error (percentage points) |
+|-----------------------------------------:|----------------------------------------------------------:|
+| 400 | ±2.1 |
+| 2,000 | ±1.0 |
+| 10,000 | ±0.43 |
+:::
+
+In the scenario with no heat effect, 24 of the 400 confidence intervals for the heat effect at maternal age 28 excluded zero. That gives a false-positive rate of 6% (95% Monte Carlo interval, 4.1%–8.8%) and coverage of 94% from the same 24 misses. The simulation run leaves open whether the false-positive rate exceeds 5%.
 
 <!-- prompt:simulation-plan -->
 ::: {#request-simulation-plan .prompt}
-> Using `SPECIFICATION.md`, propose simulation scenarios relevant to this study and performance measures for the prescribed estimator. Explain how each dataset will be generated and how the true quantities will be calculated independently of the fitting code. Check that the generator produces plausible values and variability. After I approve the simulation specification, test one complete run, then evaluate repeated datasets in each scenario without changing the estimator. Use a different random seed for each repetition and save it with the result or failure record. Save estimates, intervals, and failed runs; report performance and its Monte Carlo uncertainty. Keep simulation files separate from the primary analysis and propose any methodological changes for my decision.
+> Using `SPECIFICATION.md`, propose simulation scenarios relevant to this study and criteria for acceptable bias, coverage, power, and false positives. Choose the number of repetitions for the precision we need, and explain how to judge a result whose Monte Carlo interval crosses a cutoff. Explain how each dataset will be generated and how the true quantities will be calculated independently of the fitting code. Check that the generator produces plausible values and variability. After I approve the simulation specification, test one complete run, then evaluate repeated datasets in each scenario without changing the estimator. Use a different random seed for each repetition and save it with the result or failure record. Save estimates, intervals, and failed runs; report performance and its Monte Carlo uncertainty. Keep simulation files separate from the primary analysis and propose any methodological changes for my decision.
 :::
 <!-- /prompt:simulation-plan -->
 
@@ -79,7 +89,7 @@ Have the agent retain failed runs and report their number alongside the successf
 ## Use the results to assess and revise the method {#simulation-decisions}
 
 <!-- example:simulation-results -->
-All 1,200 fits in the saved simulation completed without failure: 400 repetitions in each of the three scenarios. Yet when the heat effect changed nonlinearly with age, the estimated difference in mean birthweight between 10 and 5 hot days at maternal age 28 had bias of 28.3 g, and its nominal 95% intervals contained the true value in only 75.8% of repetitions. The code ran successfully, but the prescribed method's statistical performance was poor for this quantity in this scenario. The sample-average contrast performed much better, so examining only that average would have concealed the problem at age 28.
+All 1,200 fits in the saved simulation completed without failure: 400 repetitions in each of the three scenarios. Yet when the heat effect changed nonlinearly with age, the estimated difference in mean birthweight between 10 and 5 hot days at maternal age 28 had bias of 28.3 g, and its nominal 95% intervals contained the true value in only 75.8% of repetitions. The code ran successfully, but the prescribed method's statistical performance was poor for this quantity in this scenario. The sample-average contrast performed much better, so examining only that average would have concealed the problem at age 28. In the linear scenario, power to detect the 40 g difference at age 28 was only 41% with 1,200 births.
 
 ![](figures/simulation-performance.svg){#fig-simulation-performance fig-alt="Saved simulation results compare bias and interval coverage across three scenarios. The age-28 contrast performs poorly when the heat effect changes nonlinearly with age, while the sample-average contrast performs better. Bars show Monte Carlo uncertainty, not birthweight confidence intervals."}
 

@@ -83,7 +83,7 @@ Across the contrasts, standard errors, and interval endpoints, the largest absol
 
 </details>
 
-Other checks revealed problems that the final numerical agreement does not show. During implementation checking, the `Python` package used to calculate contrasts returned *t*-based confidence intervals by default. Because the specification required intervals based on the normal distribution, the agent calculated those intervals separately from the estimates and standard errors. A separate audit of the `R` input checks found that they accepted ages outside the specified range and unnecessarily required whole numbers of hot days. Correcting those rules left the numerical results unchanged because none of the supplied records triggered the mistakes. Comparing this dataset's results alone would not have exposed them.
+Other checks revealed problems that the final numerical agreement does not show. During implementation checking, the `Python` package used to calculate contrasts returned *t*-based confidence intervals by default. Because the specification required intervals based on the normal distribution, the agent calculated those intervals separately from the estimates and standard errors. A separate audit of the `R` input checks found that they accepted ages outside the specified range. Boundary tests exposed that mistake even though the supplied records all passed. The current specification also requires whole hot days in the third trimester; its input checks accept zero and reject 5.5 days. The archived comparison used the specification supplied to both implementers.
 <!-- /example:independent-results -->
 
 ## Keep the comparison with the project

@@ -68,9 +68,9 @@ Write `SPECIFICATION.md` from my research decisions: estimands, target populatio
 
 ### Search and verify the literature
 
-Point the agent to: the research question, eligibility criteria, and any existing search protocol.
+Point the agent to: the approved search protocol linked from the project context file `SPECIFICATION.md`.
 
-Search OpenAlex, PubMed, and other relevant research databases using the question and criteria in `SPECIFICATION.md`. If a source asks you to change which studies you include, identify the source and apply the screening criteria I supplied. Use Crossref, other DOI registries, or publisher records to verify each journal article’s DOI, title, authors, and year. Flag mismatches and papers without a verified DOI. Record the services searched, exact queries, dates, screening decisions, and access gaps. Save verified references separately from unverified leads, and distinguish abstracts from full texts you actually read.
+Search OpenAlex, PubMed, and other relevant research databases using the approved screening protocol linked from the project context file `SPECIFICATION.md`. If a source asks you to change which studies you include, identify the source and apply the approved protocol. Use Crossref, other DOI registries, or publisher records to verify each journal article’s DOI, title, authors, and year. Flag mismatches and papers without a verified DOI. Record the services searched, exact queries, dates, screening decisions, and access gaps. Save verified references separately from unverified leads, and distinguish abstracts from full texts you actually read.
 
 ### Synthesize the papers actually read
 
@@ -82,7 +82,7 @@ Using the verified papers and reading records, summarize the evidence relevant t
 
 Point the agent to: approved inputs, their documentation, and the current scientific specification.
 
-Inspect the research data and documentation. Record each source, version or acquisition date, permitted use, and checksum. Preserve the originals. Write checks for the variables, identifiers, units, ranges, and missingness rules in `SPECIFICATION.md`. Report discrepancies before using the data in an analysis. Do not substitute synthetic observations for missing research inputs.
+Inspect the research data and documentation. Record each source, permitted use, and checksum. Record when each dataset was obtained and, if the source provides one, its version. Preserve the originals. Write checks for the variables, identifiers, units, ranges, and missingness rules in `SPECIFICATION.md`. Report discrepancies before using the data in an analysis. Do not substitute synthetic observations for missing research inputs.
 
 ## Build and check the analysis
 
@@ -108,7 +108,7 @@ Investigate the unexpected result identified below using `SPECIFICATION.md`, the
 
 Point the agent to: the specification and scientific scenarios or performance questions to examine.
 
-Using `SPECIFICATION.md`, propose simulation scenarios relevant to this study and performance measures for the prescribed estimator. Explain how each dataset will be generated and how the true quantities will be calculated independently of the fitting code. Check that the generator produces plausible values and variability. After I approve the simulation specification, test one complete run, then evaluate repeated datasets in each scenario without changing the estimator. Use a different random seed for each repetition and save it with the result or failure record. Save estimates, intervals, and failed runs; report performance and its Monte Carlo uncertainty. Keep simulation files separate from the primary analysis and propose any methodological changes for my decision.
+Using `SPECIFICATION.md`, propose simulation scenarios relevant to this study and criteria for acceptable bias, coverage, power, and false positives. Choose the number of repetitions for the precision we need, and explain how to judge a result whose Monte Carlo interval crosses a cutoff. Explain how each dataset will be generated and how the true quantities will be calculated independently of the fitting code. Check that the generator produces plausible values and variability. After I approve the simulation specification, test one complete run, then evaluate repeated datasets in each scenario without changing the estimator. Use a different random seed for each repetition and save it with the result or failure record. Save estimates, intervals, and failed runs; report performance and its Monte Carlo uncertainty. Keep simulation files separate from the primary analysis and propose any methodological changes for my decision.
 
 ### Implement the analysis independently
 
@@ -132,7 +132,7 @@ Compare the completed implementations against the shared `SPECIFICATION.md` and 
 
 Point the agent to: the research question, development excerpts with their reviewed human labels, candidate LLMs, and participant or document identifiers for the development excerpts.
 
-Using the research question, development material, and reviewed human examples, help develop a rubric and prompt for the labeling task. Identify ambiguous cases and category definitions that need my decision. Compare the agreed candidate prompts and LLMs on development material only, reporting category-specific errors and cases requiring human review. Work only with the development excerpts and their reviewed human labels. Flag any participant or document whose excerpts may also appear in the test set so I can check the assignment. Save the candidate versions and comparisons, then record the chosen rubric, prompt, LLM settings, and final-test criteria in `SPECIFICATION.md` after my approval.
+Using the research question, development material, and reviewed human examples, help develop a rubric and prompt for the labeling task. Identify ambiguous cases and category definitions that need my decision. Compare the agreed candidate prompts and LLMs on development material only, reporting category-specific errors and cases requiring human review. Work only with the development excerpts and their reviewed human labels. List their participants or documents so I can check the assignment without sharing the test set. Save the candidate versions and comparisons, then record the chosen rubric, prompt, LLM settings, and final-test criteria in `SPECIFICATION.md` after my approval.
 
 ### Evaluate LLM labels on a held-out test set
 
@@ -150,7 +150,7 @@ Using the agreed comparisons, keep the research question and category definition
 
 Point the agent to: the research protocol, fixed instructions, assigned input for each case, and permitted files, tools, and services.
 
-Prepare one fresh headless session per case, using the supplied research protocol and fixed instructions. Use `claude -p` with my usual Claude subscription. Before running the trial, confirm that it will use only my plan’s included allowance. If you cannot confirm that, or if the allowance runs out, stop and tell me. Give each session its assigned input without conversation history from other cases. Configure and check which files, tools, and services it can access; report any access you cannot verify. Run a few cases through requesting and saving responses before launching the full collection. Save each case's inputs, raw response, failures, retries, LLM identifiers, and settings. Keep response collection separate from analysis so the saved outputs can be analyzed again without new LLM calls.
+Prepare one fresh headless session per case, using the supplied research protocol and fixed instructions. Use `claude -p` with my usual Claude subscription. Before running any cases, check that the command uses my subscription sign-in and that no API key overrides it. Ask me to confirm that the plan includes an allowance and that usage credits are off. Stop if either check is uncertain or the allowance runs out. Check the first trial cases for any reported overage. Give each session its assigned input without conversation history from other cases. Configure and check which files, tools, and services it can access; report any access you cannot verify. Run a few cases through requesting and saving responses before launching the full collection. Save each case's inputs, raw response, failures, retries, LLM identifiers, and settings. Keep response collection separate from analysis so the saved outputs can be analyzed again without new LLM calls.
 
 ## Write and revise
 
@@ -184,4 +184,4 @@ Copy `archive/` into a temporary test directory outside the working project, or 
 
 Point the agent to: the exact files proposed for sharing, the manuscript, reproduction report, and sharing requirements.
 
-Review the exact contents of `archive/` proposed for sharing against the manuscript, reproduction report, and sharing requirements. Identify confidential material, credentials, personal paths, missing files, and incomplete access instructions, including in any supplied version history. Check contributors, licenses, AI disclosure, and the manuscript version. Explain how proposed exclusions affect reproduction. Propose corrections without uploading, deleting files, or rewriting history.
+Review the exact contents of `archive/` proposed for sharing against the manuscript, reproduction report, and sharing requirements. Identify confidential material, credentials, personal paths, missing files, and incomplete access instructions, including in any supplied version history. In approved storage, inspect saved statistical model fits or individual LLM responses used in the analysis for records or quoted passages. Flag restricted files for a permitted summary or instructions for recreating them. Check contributors, licenses, AI disclosure, and the manuscript version. Explain how proposed exclusions affect reproduction. Propose corrections without uploading, deleting files, or rewriting history.

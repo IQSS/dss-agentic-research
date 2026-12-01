@@ -75,7 +75,7 @@
       "chapter": 11,
       "title": "Search and verify the literature",
       "group": "evidence",
-      "inputs": "the research question, eligibility criteria, and any existing search protocol."
+      "inputs": "the approved search protocol linked from the project context file `SPECIFICATION.md`."
     },
     {
       "id": "literature-synthesis",

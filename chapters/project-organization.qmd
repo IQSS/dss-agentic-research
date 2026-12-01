@@ -37,7 +37,7 @@ Consistent file and folder names help you and the agent recognize what belongs w
 
 Preserve original inputs and create derived files through saved code. Keep current figures and tables separate from exploratory outputs, with enough information to identify the analysis that produced them. [Appendix A: Project scaffolds and starter files](#starter-files) provides example folder structures and project context files to adapt. [Chapter 7: Give the agent context for your project](#project-context) explains what to put in the project context files shown in the diagram and how the agent keeps them current.
 
-Paths in scripts should be relative to the *project root*, the folder containing the project. A script that reads `data/raw/births.csv` can work on a collaborator's computer even when their home folder has a different name. Ask the agent to use the project's existing method for locating its root, if one is already established. For [`R`](https://www.r-project.org/) projects without one, the [`here`](https://here.r-lib.org/) package is a good choice: it builds file paths from the project root. [Chapter 13: Build a modular analysis workflow](#research-workflows) explains how to organize the analysis code itself.
+Paths in scripts should be relative to the project’s main folder (often called the *project root*). A script that reads `data/raw/births.csv` can work on a collaborator's computer even when their home folder has a different name. Ask the agent to use the project's existing method for locating its root, if one is already established. For [`R`](https://www.r-project.org/) projects without one, the [`here`](https://here.r-lib.org/) package is a good choice: it builds file paths from the project root. [Chapter 13: Build a modular analysis workflow](#research-workflows) explains how to organize the analysis code itself.
 
 ## Keep a recoverable version {#project-recovery}
 
@@ -59,7 +59,7 @@ A *project scaffold* is a starting set of folders and files suited to the intend
 :::
 <!-- /prompt:scaffold-project -->
 
-Review the proposed organization and the facts entered in the project context files. Unknown methods, collaborators, or input permissions should remain questions for you. Once a layout works well, the DSS [`scaffold`](https://iqss.github.io/dss-agent-skills/skills/scaffold.html) skill can reuse it for subsequent projects. [Chapter 9: Use skills for recurring tasks](#use-existing-skill) explains how to use it.
+Review the proposed organization and the facts entered in the project context files. Unknown methods, collaborators, or input permissions should remain questions for you. If you already have a project layout that works for you, point the agent to your template or describe the folders you want the DSS [`scaffold`](https://iqss.github.io/dss-agent-skills/skills/scaffold.html) skill to reuse. [Chapter 9: Use skills for recurring tasks](#use-existing-skill) explains how to use it.
 
 ## Organize an existing project {#restructure-project}
 
