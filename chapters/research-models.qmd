@@ -26,7 +26,7 @@ With local processing, have the agent also check whether tools, connected servic
 
 ## Choose an LLM for the task and hardware {#choose-for-the-task-and-available-hardware}
 
-Ask the agent to compare candidate models, taking into account the research workload and available computing resources. Include the types of inputs: a text-only LLM cannot directly interpret an audio recording or image. For labeling, the main question is how well each candidate applies the rubric. If an agent will use the LLM to operate tools, its support for tool requests also matters.
+Ask the agent to compare candidate LLMs, taking into account the research workload and available computing resources. Include the types of inputs: a text-only LLM cannot directly interpret an audio recording or image. For labeling, the main question is how well each candidate applies the rubric. If an agent will use the LLM to operate tools, its support for tool requests also matters.
 
 | Requirement | What the agent should establish |
 |:------------|:--------------------------------------|

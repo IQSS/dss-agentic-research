@@ -66,13 +66,13 @@ website:
           - chapters/research-limits.qmd
           - chapters/agent-access.qmd
           - chapters/directing-work.qmd
-      - section: "Part II — Direct The Work"
+      - section: "Part II — Direct the work"
         contents:
           - chapters/project-organization.qmd
           - chapters/project-context.qmd
           - chapters/shared-conventions.qmd
           - chapters/reusable-procedures.qmd
-      - section: "Part III — Do The Research"
+      - section: "Part III — Do the research"
         contents:
           - chapters/example-project.qmd
           - chapters/literature.qmd
@@ -154,7 +154,6 @@ anchor-map:
   "bank-smoke-test-workflow": /chapters/prompt-index.qmd#bank-smoke-test-workflow
   "bank-trace-manuscript": /chapters/prompt-index.qmd#bank-trace-manuscript
   "build-two-implementations-separately": /chapters/checking-analysis.qmd#build-two-implementations-separately
-  "calibration-example": /chapters/simulation.qmd#calibration-example
   "check-execution-before-scaling-up": /chapters/research-workflows.qmd#check-execution-before-scaling-up
   "checking-analysis": /chapters/checking-analysis.qmd
   "choose-for-the-task-and-available-hardware": /chapters/research-models.qmd#choose-for-the-task-and-available-hardware

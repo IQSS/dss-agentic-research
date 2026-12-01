@@ -425,7 +425,7 @@ resources:
           <circle r="30" fill="var(--c-panel-3)"/><circle r="22" fill="var(--c-metal)"/>
           <g stroke="var(--c-label)" stroke-width="2"><line x1="-24" y1="8" x2="-19" y2="6"/><line x1="0" y1="-26" x2="0" y2="-20"/><line x1="24" y1="8" x2="19" y2="6"/></g>
           <line x1="0" y1="0" x2="-14" y2="-14" stroke="var(--c-ink)" stroke-width="4" stroke-linecap="round"/><circle r="4" fill="var(--c-ink)"/>
-          <text x="-36" y="4" text-anchor="end" class="tiny" style="font-size:10px">ask</text><text x="0" y="-35" text-anchor="middle" class="tiny" style="font-size:10px">plan</text><text x="36" y="4" class="tiny" style="font-size:10px">auto</text>
+          <text x="-22" y="-29" text-anchor="end" class="tiny" style="font-size:10px">Auto</text><text x="17" y="-33" class="tiny" style="font-size:10px">Manual</text><text x="44" y="34" text-anchor="end" class="tiny" style="font-size:10px">Accept edits</text><text x="-30" y="18" text-anchor="end" class="tiny" style="font-size:10px">Plan</text>
         </g>
         <g class="part" data-part="package">
           <rect x="-34" y="-26" width="68" height="56" fill="var(--c-mustard-3)"/>
