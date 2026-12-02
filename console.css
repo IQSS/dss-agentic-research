@@ -42,7 +42,7 @@
   --c-ground: #f7f4ec;
   --c-console-inscription: #f7f4ec;
   --c-focus: #c8a23c;
-  --c-mono: "JetBrains Mono", ui-monospace, monospace;
+  --c-mono: "DSS Label Mono", "JetBrains Mono", ui-monospace, monospace;
 }
 body.quarto-dark {
   --c-ink: #e6e9ed;
@@ -107,10 +107,11 @@ body:has(.console-page) #title-block-header { display: none; }   /* the title li
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--dot, var(--c-mustard)) 25%, transparent);
 }
 .console-readout h1, .console-readout h2 {
+  font-family: var(--dss-heading-font);
   font-size: 1.45rem; line-height: 1.2; margin: 0 0 8px; padding: 0; border: 0; text-wrap: balance; color: var(--dss-heading-color);
 }
 .console-readout h2 .n { color: var(--c-mustard); margin-right: 0.35em; }
-.console-readout p { font-family: Literata, Georgia, serif; margin: 0 0 6px; color: var(--dss-reading-color); }
+.console-readout p { font-family: var(--dss-body-font); margin: 0 0 6px; color: var(--dss-reading-color); }
 .console-readout .intro p.how b { color: var(--c-ink); font-weight: 600; }
 .console-readout .main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; }
 .console-readout .main p { flex: 1 1 40ch; }
@@ -142,6 +143,7 @@ body:has(.console-page) #title-block-header { display: none; }   /* the title li
 #bubble .console-readout h1 { font-size: 26px; line-height: 1.15; margin: 0 0 12px; font-weight: 600; }
 #bubble .console-readout h2 { font-size: 22px; line-height: 1.2; margin: 0 0 8px; }
 #bubble .console-readout p { font-size: 16.5px; line-height: 1.38; margin: 0 0 12px; }
+#bubble .console-readout :is(.intro, .chapter-summary) p { font-size: 18px; }
 #bubble .console-readout .intro p.how { border-top: 1px solid var(--c-rule); padding-top: 11px; margin: 0; }
 #bubble .console-readout .main { display: block; }
 #bubble .console-readout .main p { margin: 0 0 8px; }
@@ -270,6 +272,7 @@ body.quarto-dark {
   .console-readout .intro .how-phone { margin-top: 12px; border-top: 1px solid var(--c-rule); padding-top: 11px; }
   .console-readout { container-type: inline-size; }
   .console-readout p { font-size: 17px; line-height: 1.55; }
+  .console-readout :is(.intro, .chapter-summary) p { font-size: 18.5px; }
   .console-readout .go { font-size: calc(1rem + 1.5px); }
   .sequence-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; }
   .sequence-actions a, .sequence-preview {
