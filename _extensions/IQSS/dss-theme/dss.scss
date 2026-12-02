@@ -4,8 +4,8 @@ $web-font-path: false;
 
 $font-family-sans-serif: "Source Sans 3", "Helvetica Neue", Arial, sans-serif !default;
 $font-family-monospace: "JetBrains Mono", Menlo, Consolas, monospace !default;
-$dss-reading-font: Literata, Georgia, serif !default;
-$headings-font-family: $font-family-sans-serif !default;
+$dss-reading-font: $font-family-sans-serif !default;
+$headings-font-family: "Lora", Georgia, serif !default;
 $headings-font-weight: 600 !default;
 $font-size-base: 1rem !default;
 $body-color: #4a4037 !default;
@@ -64,10 +64,19 @@ $dss-callout-tint: 10% !default;   // a callout box: this much of its color on t
 // scrollbar vanishes and the centered content jumps right by its width while the search is open.
 html { scrollbar-gutter: stable; }
 body { line-height: 1.55; }
-h1 { font-size: 40px; letter-spacing: -0.015em; line-height: 1.15; text-wrap: balance; }
-h2 { font-size: 30px; line-height: 1.25; border-bottom: 0; padding-bottom: 0; text-wrap: balance; }
-h3 { font-size: 24px; }
-h4 { font-size: 17px; font-family: $font-family-sans-serif; font-weight: 500; }
+:root {
+  --dss-heading-font: #{$headings-font-family};
+  --dss-body-font: #{$dss-reading-font};
+  --dss-prose-size: 24px;
+  --dss-title-size: 37px;
+  --dss-h2-size: 32px;
+  --dss-h3-size: 27px;
+  --dss-inline-code-size: 19px;
+}
+h1 { font-size: var(--dss-title-size); letter-spacing: -0.015em; line-height: 1.15; text-wrap: balance; }
+h2 { font-size: var(--dss-h2-size); line-height: 1.25; border-bottom: 0; padding-bottom: 0; text-wrap: balance; }
+h3 { font-size: var(--dss-h3-size); }
+h4 { font-size: 17px; font-family: $headings-font-family; font-weight: 500; }
 .eyebrow { font: 600 11.5px $font-family-sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: $dss-muted; margin-bottom: 6px; }
 
 // The navbar and footer sit on the training index's column: a 1368-px box with 28 px of padding (1312 px of
@@ -119,20 +128,20 @@ body.nav-fixed { padding-top: 112px; }
 .navbar .navbar-nav.ms-auto:has(.dss-theme-switch)::after { display: none; }
 
 // Quarto's search control is the same shape of problem as the switch. #quarto-search is served empty
-// and its JS fills it, adding the type-overlay class and 40px of content, which can push the navbar's
+// and its JS fills it, adding the type-overlay class and 40px of content, which pushed the navbar's
 // right-hand links a further 44px left. Reserving the width on the element itself rather than on the
 // container puts the space in the right place, and costs nothing on a site with search: false, where
 // Quarto emits no search markup at all -- the training index is one, and a reservation on the
-// container would leave a permanent gap.
+// container would have left it a permanent gap.
 #quarto-search { min-width: 40px; }
 
 // Bootstrap Icons is a separate webfont that Quarto loads as a file, so until it arrives every .bi
 // glyph is zero-width and the text around it re-flows when it lands: the chevrons in the left nav and
 // the issue link in the right one. The glyphs are drawn on a 1em square, so reserving 1em costs
-// little space while keeping text positions stable.
+// nothing -- of 43 icons on a workshop page it changed exactly one, by a pixel.
 // content-box, because Bootstrap makes everything border-box: Quarto spaces the Report an issue icon
 // from its text with padding-right on the icon, and under border-box that padding sits inside the
-// reserved 1em, which can make the glyph overlap the first letter. With content-box the
+// reserved 1em, so the glyph overflowed it and sat on the first letter (0.6.7). With content-box the
 // 1em is the glyph and the padding is added outside it, before and after the font arrives alike.
 .bi { display: inline-block; width: 1em; box-sizing: content-box; text-align: center; }
 
@@ -166,7 +175,7 @@ main.content {
   color: var(--dss-reading-color);
   :is(h1, h2, h3, h4, h5, h6) { color: var(--dss-heading-color); }
   font-family: $dss-reading-font;
-  font-size: 22px;
+  font-size: var(--dss-prose-size);
   line-height: 1.55;
 }
 #quarto-document-content {
@@ -184,14 +193,25 @@ main.content {
   table th { font-weight: 600; }
   :is(.copy-prompt, .download-button) { font-family: $font-family-sans-serif; font-size: 15px; }
   :is(pre, code, kbd, samp) { font-family: $font-family-monospace; font-variant-ligatures: none; }
-  code:not(pre code) { font-size: calc(0.9em - 1px); color: $code-color; }
-  th code:not(pre code) { font-size: calc(1em - 1px); }
-  pre { font-size: 17px; }
+  // Compact reading components size inline code against their own text.
+  :is(table, .prompt, .guide-note, .example-output, .guide-example, .callout, .footnotes,
+      figcaption, caption, h1, h2, h3, h4, h5, h6) {
+    --dss-inline-code-size: calc((0.9em - 1px) * 19 / 18.8);
+  }
+  code:not(pre code) { font-size: var(--dss-inline-code-size); color: $code-color; }
+  th code:not(pre code) { font-size: calc((1em - 1px) * 19 / 18.8); }
+  pre { font-size: 17.2px; }
   pre code { font-size: inherit; }
 }
 
 @media (max-width: 599.98px) {
-  main.content { font-size: 19px; }
+  :root {
+    --dss-prose-size: 21px;
+    --dss-title-size: 32px;
+    --dss-h2-size: 28px;
+    --dss-h3-size: 24px;
+    --dss-inline-code-size: 16.3px;
+  }
   #quarto-document-content {
     :is(.prompt, .guide-note, .example-output, .guide-example, .callout)
       :is(p, li, summary, .callout-title-container) { font-size: 18px; }
@@ -212,13 +232,14 @@ main.content {
 // Callouts and code.
 .callout { border-radius: 4px; }
 .callout .callout-header, .callout .callout-title-container { font-weight: 500; }
-// Simple callouts use a left rule and tinted background without an outer border
-// or title strip. Untitled callouts retain no title.
+// Callouts (Steve, 2026-08-29, chosen from a mockup of the options): Quarto's simple appearance (the rule down the
+// left edge, no title strip; untitled boxes stay untitled) with the whole box washed in the callout's color and the
+// the gray outer border gone, so a box reads as a box, as the 2021 alert boxes did.
 @each $k, $c in (note: $callout-color-note, tip: $callout-color-tip, warning: $callout-color-warning, important: $callout-color-important, caution: $callout-color-caution) {
   div.callout-#{$k}.callout-style-simple { background: if($k == note, $dss-note-bg, mix($c, $body-bg, $dss-callout-tint)); border-right-color: transparent; border-top-color: transparent; border-bottom-color: transparent; }
 }
 pre.sourceCode, div.sourceCode { border-radius: 4px; }
-// Output blocks use a left rule without background fill;
+// Output blocks (Steve, 2026-08-29, chosen from a mockup): a rule down the left edge marks what the code printed, no fill;
 // it pairs with the callouts. The text color is $pre-color above, so output follows the mode like everything else.
 .cell-output pre { border-left: 3px solid mix($dss-muted, $body-bg, 45%); padding: .1em 0 .1em .7em; margin-left: 2px; }
 code { font-size: 0.9em; }
@@ -239,7 +260,8 @@ footer.footer .nav-footer { align-items: center; }
 // emits an empty `.quarto-title-meta` on every page, so the rules hang off the children, which exist only
 // where the metadata does; the divider is behind `:has()` for the same reason, and its absence on an older
 // browser costs nothing. The `#title-block-header` prefix matches Quarto's own selector, which is an ID and
-// would otherwise win on size, weight, and a 0.8 opacity that dulls the color.
+// would otherwise win on size, weight, and a 0.8 opacity that dulls the color. Added 0.4.1 for IQSS/dss-ps,
+// whose cover carries "Noah Greifer / Published ...".
 #title-block-header.quarto-title-block.default {
   .quarto-title-meta-heading { font: 600 11.5px $font-family-sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: $dss-muted; opacity: 1; margin-top: 0; }
   .quarto-title-meta-contents { font-size: 14px; color: $body-color; p { margin-bottom: 0; } }
