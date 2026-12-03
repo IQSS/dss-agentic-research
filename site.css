@@ -140,13 +140,16 @@ body.quarto-dark main table th code {
 }
 main table > tbody > tr:nth-child(odd) > * {
   background-color: var(--guide-table-band);
+  --dss-table-text: var(--dss-light-table-shaded);
 }
 /* Grouped lookup tables shade the section labels rather than alternate rows. */
 main .toolkit-lookup table > tbody > tr > * {
   background-color: transparent;
+  --dss-table-text: var(--dss-light-table-plain);
 }
 main .toolkit-lookup table > tbody > tr:has(td:first-child strong) > * {
   background-color: var(--guide-table-band);
+  --dss-table-text: var(--dss-light-table-shaded);
 }
 
 /* ---- the chapter agent ----
@@ -206,3 +209,9 @@ main .full-width-table table { display: table; width: 100%; }
 .research-use > p { margin: 0; }
 .research-use .use-icon { width: 64px; height: auto; border: 0 !important; box-shadow: none !important; }
 @media (max-width: 480px) { .research-use { grid-template-columns: 50px 1fr; gap: .6rem; } .research-use .use-icon { width: 48px; } }
+
+body.quarto-light #choose-for-the-task-and-available-hardware .callout-note {
+  color: var(--dss-light-note-body);
+  .callout-header { opacity: 1; }
+  .callout-title-container { font-weight: 600; }
+}
