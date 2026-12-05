@@ -75,7 +75,7 @@ For example, an analysis fails because the script expects a column called `birth
 
 ## Your role as a supervisor
 
-Think of an agent as a capable research assistant joining your project. It needs context that an established collaborator might already have: what you are trying to establish, which files to use, and which decisions have already been made. Explaining these things helps it carry out work that fits your intentions.
+Think of an agent as a capable research assistant joining your project. On the same project, you might ask one agent to write the analysis code and another to check it independently. Each agent needs context that an established collaborator might already have: what you are trying to establish, which files to use, and which decisions have already been made. Explaining these things helps it carry out work that fits your intentions.
 
 Your role is to give the work direction and assess what the agent produces. You can let it handle implementation details, while remaining involved in decisions that require your research judgment. A script can run without errors while using the wrong variable or excluding observations you intended to keep. Later chapters explain how to detect these mistakes.
 
