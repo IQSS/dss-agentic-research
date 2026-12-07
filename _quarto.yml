@@ -262,7 +262,7 @@ anchor-map:
   "shared-conventions": /chapters/shared-conventions.qmd
   "shared-instructions": /chapters/shared-conventions.qmd#shared-instructions
   "simulation": /chapters/simulation.qmd
-  "simulation-repetitions": /chapters/simulation.qmd#simulation-repetitions
+  "simulation-performance-measures": /chapters/simulation.qmd#simulation-performance-measures
   "skill-hooks": /chapters/reusable-procedures.qmd#skill-hooks
   "specialist-conventions": /chapters/shared-conventions.qmd#specialist-conventions
   "starter-files": /chapters/starter-files.qmd

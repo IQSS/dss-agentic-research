@@ -115,9 +115,9 @@
     {
       "id": "simulation-plan",
       "chapter": 14,
-      "title": "Plan and run known-truth checks",
+      "title": "Run the approved simulation",
       "group": "analysis",
-      "inputs": "the specification and scientific scenarios or performance questions to examine."
+      "inputs": "the approved simulation specification linked from `SPECIFICATION.md`."
     },
     {
       "id": "independent-implementation",

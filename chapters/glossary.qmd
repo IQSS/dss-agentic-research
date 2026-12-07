@@ -49,7 +49,7 @@ This glossary explains the technical terms used throughout the guide, including 
 ## C {#glossary-c .unnumbered .unlisted}
 
 ::: {#term-calibration}
-*Calibration.* For predictions, agreement between predicted probabilities and observed frequencies: among cases assigned an 80 percent probability of an event, that event should occur about 80 percent of the time. In simulation studies, calibration can also mean checking whether intervals and decision rules achieve their stated coverage or error rates. [LLM confidence](#llm-confidence) and [simulation performance](#simulation-repetitions).
+*Calibration.* For predictions, agreement between predicted probabilities and observed frequencies: among cases assigned an 80 percent probability of an event, that event should occur about 80 percent of the time. In simulation studies, calibration can also mean checking whether intervals and decision rules achieve their stated coverage or error rates. [LLM confidence](#llm-confidence) and [simulation performance](#simulation-performance-measures).
 :::
 
 ::: {#term-chain-of-custody}
@@ -95,7 +95,7 @@ This glossary explains the technical terms used throughout the guide, including 
 ## D {#glossary-d .unnumbered .unlisted}
 
 ::: {#term-decision-rule}
-*Decision rule.* A specified rule for drawing a conclusion from results, such as reporting evidence of an effect when an interval excludes zero. Simulation can assess how often the rule reaches the intended or mistaken conclusion. [Known-truth checks](#simulation-repetitions).
+*Decision rule.* A specified rule for drawing a conclusion from results, such as reporting evidence of an effect when an interval excludes zero. Simulation can assess how often the rule reaches the intended or mistaken conclusion. [Known-truth checks](#simulation-performance-measures).
 :::
 
 ::: {#term-deny-rule}
@@ -223,7 +223,7 @@ This glossary explains the technical terms used throughout the guide, including 
 :::
 
 ::: {#term-monte-carlo-error}
-*Monte Carlo error.* Variation from using a finite number of random draws or simulation repetitions. The *Monte Carlo standard error* estimates how much a result, such as interval coverage, would vary across independent runs of the same simulation. [Repeated simulation and its uncertainty](#simulation-repetitions).
+*Monte Carlo error.* Variation from using a finite number of random draws or simulation repetitions. The *Monte Carlo standard error* estimates how much a result, such as interval coverage, would vary across independent runs of the same simulation. [Repeated simulation and its uncertainty](#simulation-performance-measures).
 :::
 
 ::: {#term-multimodal-llm}

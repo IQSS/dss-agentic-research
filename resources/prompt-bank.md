@@ -104,11 +104,13 @@ Point the agent to: the unexpected result, specification, current code, and save
 
 Investigate the unexpected result identified below using `SPECIFICATION.md`, the current code, and saved outputs. Examine possible explanations in the data, code, and statistical model, and report the evidence for each. Preserve the original analysis. Propose any justified sensitivity analysis for my decision. After I approve a sensitivity analysis, update the project context file `SPECIFICATION.md` and compare the original and revised estimates for the specified quantities. For each alternative you run, record why it was tried in the project context file `METHODOLOGY.md` and link to its saved results. Include alternatives I leave out of the paper.
 
-### Plan and run known-truth checks
+### Run the approved simulation
 
-Point the agent to: the specification and scientific scenarios or performance questions to examine.
+Point the agent to: the approved simulation specification linked from `SPECIFICATION.md`.
 
-Using `SPECIFICATION.md`, propose simulation scenarios relevant to this study and criteria for acceptable bias, coverage, power, and false positives. Choose the number of repetitions for the precision we need, and explain how to judge a result whose Monte Carlo interval crosses a cutoff. Explain how each dataset will be generated and how the true quantities will be calculated independently of the fitting code. Check that the generator produces plausible values and variability. After I approve the simulation specification, test one complete run, then evaluate repeated datasets in each scenario without changing the estimator. Use a different random seed for each repetition and save it with the result or failure record. Save estimates, intervals, and failed runs; report performance and its Monte Carlo uncertainty. Keep simulation files separate from the primary analysis and propose any methodological changes for my decision.
+Read the approved simulation specification linked from `SPECIFICATION.md`. Test one complete run in each scenario. Check that the data generator produces the ranges, variation, and relationships specified for that scenario. If the checks pass, run the planned repetitions for each scenario and apply each approved estimator to the same datasets. Use a different random seed for each repetition and save it with the estimates and intervals or the reason a fit failed.
+
+Report how many fits succeeded and how many failed for each estimator in each scenario. If you calculate bias or coverage using only successful fits, say so. Compare the estimates with the true values defined by each scenario's rules. Summarize performance using the agreed measures, report their Monte Carlo uncertainty, and identify which criteria were met, missed, or remain inconclusive.
 
 ### Implement the analysis independently
 
