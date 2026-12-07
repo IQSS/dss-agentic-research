@@ -1036,6 +1036,27 @@ Before starting a large run, ask the agent to perform a *smoke test*: a small bu
 
 Ask the agent to include automatic checks in the scripts themselves. These checks, often called *assertions*, should stop execution and explain the problem when a requirement is violated. For example, they can detect missing input files, duplicate birth identifiers, or unexpected changes in the number of records after joining datasets. The agent should derive these checks from `SPECIFICATION.md` and the data documentation.
 
+Automated testing is standard practice in software development. In a large project, a change to one function can affect code that the person making the change has never seen. You can face the same problem when an agent writes or revises several scripts in your analysis. Ask the agent to save tests for the behavior your study depends on, so you can rerun them whenever the code changes.[^ai-assisted-testing] The table below uses examples from the heat-and-birthweight study to show what different kinds of code tests check and how they can be run together.
+
+::: {#automated-testing-table .subsection-anchor}
+:::
+
+::: {#functional-test}
+
+| Term | Example |
+|:----------------------------------------|:------------------------------------------------------------|
+| *Unit test* — checks one piece of code in isolation. | The analysis centers maternal age by subtracting 28. Give the calculation an age of 36 and check that it returns 8. |
+| *Functional test* — checks whether the software behaves as specified for a given input. | Give two births in a copy of the data the same identifier. The test passes if the analysis stops and reports the duplicate. |
+| *Test harness* — supplies the test inputs, runs the checks, and reports the results. | Have the agent set up one command that runs both tests and reports separately whether the age calculation and the duplicate check passed. |
+
+: Automated testing in the heat-and-birthweight study
+
+:::
+
+[^ai-assisted-testing]: Bridgeford et al. (2026), [“Twelve quick tips for AI-assisted coding in science”](https://doi.org/10.1371/journal.pcbi.1014428), *PLOS Computational Biology*. Section 1.1 explains why established software-engineering practices are worth adopting in AI-assisted research. Tips 6–8 cover specifying expected behavior and checking that agent-written tests actually exercise it.
+
+Use the following prompt to have the agent run the workflow with valid inputs, then deliberately violate one input rule and check that the workflow stops and reports the problem.
+
 <!-- prompt:smoke-test-workflow -->
 ::: {#request-smoke-test-workflow .prompt}
 > Run a small, complete test of this workflow before starting the full batch. Check that every step receives the expected inputs and saves usable outputs. Add automatic checks based on `SPECIFICATION.md` and the data documentation. Using a copy of the test data, deliberately violate one important rule and show that the workflow stops and identifies the problem. If you revise the check, explain why and repeat the test. Fix implementation errors and confirm the workflow passes on the original test data before running the full batch. Report any failures.
@@ -1084,9 +1105,9 @@ In the heat-and-birthweight study ([Chapter 10: The example research project](#e
 
 ## Check that the code runs from inputs to outputs {#simulation-execution}
 
-Build on the smoke test in [Chapter 13: Build a modular analysis workflow](#research-workflows). Ask the agent to run the complete workflow once on a synthetic dataset that meets the study requirements, including any requirement for sample size. In the heat-and-birthweight study, the agent uses all 1,200 births to prepare the analysis data, fit the model, calculate the contrasts, and produce the required tables and figures. If a step fails or an output is missing, have the agent fix the problem and repeat the test.
+Build on the [smoke test in Chapter 13](#check-execution-before-scaling-up). Ask the agent to run the complete workflow once on a synthetic dataset that meets the study requirements, including any requirement for sample size. In the heat-and-birthweight study, the agent uses all 1,200 births to prepare the analysis data, fit the model, calculate the contrasts, and produce the required tables and figures. If a step fails or an output is missing, have the agent fix the problem and repeat the test.
 
-Then test what happens when an input violates a requirement. Have the agent clear one birthweight in a copy of the synthetic data and confirm that the analysis stops before fitting the model. Silently dropping that birth and counting a fit based on 1,199 records as a success would hide the fact that the planned analysis could not be completed. If your study is designed to examine missing outcomes, specify how the analysis should handle them and test that rule instead.
+A [functional test](#automated-testing-table) checks whether the analysis behaves as specified for a particular input. In the heat-and-birthweight study, the planned analysis requires all 1,200 births. To test that requirement, have the agent clear one birthweight in a copy of the data and run the analysis. The test passes if the analysis stops before fitting the model and reports the missing birthweight. Silently dropping that birth and counting a fit based on 1,199 records as a success would hide the fact that the planned analysis could not be completed. If your study is designed to examine missing outcomes, specify how the analysis should handle them and test that rule instead.
 
 ## Define an estimand for your research question {#simulation-estimand}
 
