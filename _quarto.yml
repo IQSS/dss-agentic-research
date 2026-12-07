@@ -125,6 +125,7 @@ anchor-map:
   "acquisition-ladder": /chapters/data-acquisition.qmd#acquisition-ladder
   "agent-access": /chapters/agent-access.qmd
   "assemble-the-files-and-instructions": /chapters/research-handoff.qmd#assemble-the-files-and-instructions
+  "automated-testing-table": /chapters/research-workflows.qmd#automated-testing-table
   "bank-bring-data": /chapters/prompt-index.qmd#bank-bring-data
   "bank-close-session": /chapters/prompt-index.qmd#bank-close-session
   "bank-compare-implementations": /chapters/prompt-index.qmd#bank-compare-implementations
