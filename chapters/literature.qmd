@@ -28,7 +28,7 @@ For a systematic review, involve a librarian or information specialist in design
 
 ## Search and verify references {#verify-citations}
 
-Ask the agent to record which databases and search services it used. For this example, it can search [PubMed](https://pubmed.ncbi.nlm.nih.gov/) for health research and [OpenAlex](https://openalex.org/) for work across disciplines, then use [Crossref](https://www.crossref.org/) to verify DOI metadata. It should report any databases or full texts it could not access, including material available through your institution that it cannot retrieve directly.
+Ask the agent to record which databases and search services it used. For the heat-and-birthweight study, it can search [PubMed](https://pubmed.ncbi.nlm.nih.gov/) for health research and [OpenAlex](https://openalex.org/) for work across disciplines, then use [Crossref](https://www.crossref.org/) to verify DOI metadata. It should report any databases or full texts it could not access, including material available through your institution that it cannot retrieve directly.
 
 Have the agent resolve each journal article's DOI and compare the title, authors, year, and publication with publisher or registry metadata. A failed lookup needs investigation: a real paper registered with [DataCite](https://datacite.org/) can be missed by a verifier that checks only Crossref. For work without a DOI, the agent should verify an alternative such as a PMID, arXiv identifier, or stable publisher record. It should also check for corrections, retractions, and duplicate preprint/published versions, keeping unverified leads separate from verified references.
 
@@ -44,14 +44,14 @@ Have the agent save search queries, dates, and unmodified results alongside its 
 
 A verified reference establishes which paper was found. To assess what it supports, have the agent connect each proposed claim to a passage, table, or figure. Ask it to record whether it read the title, abstract, or full text. If the agent cannot find how a study measured heat exposure, it should flag that question for further checking. It should not assume the authors failed to report it.
 
-The table illustrates this with Chersich and colleagues' 2020 systematic review of high temperatures in pregnancy and birth outcomes ([DOI: 10.1136/bmj.m3811](https://doi.org/10.1136/bmj.m3811)). The entries draw on the review's abstract and full-text results, rather than a new literature search.[^chersich-evidence]
+The table shows how to check two proposed claims about heat exposure and birth outcomes against the abstract and full-text results of a single systematic review.[^chersich-evidence]
 
 | Proposed claim | Source location and finding | Use in this project |
 |---|---|---|
 | Higher temperatures have been associated with lower birthweight. | Abstract, Results: 18 of 28 birthweight studies reported a reduction; results varied considerably. | Motivate the question while retaining the variation across studies. |
 | Heat-related birth outcomes can be treated as one interchangeable measure. | Results distinguish preterm birth, birthweight, and stillbirth. | A finding that heat exposure is associated with preterm birth does not directly answer the question about mean birthweight. |
 
-[^chersich-evidence]: Chersich et al. (2020), [“Associations between high temperatures in pregnancy and risk of preterm birth, low birth weight, and stillbirths”](https://pmc.ncbi.nlm.nih.gov/articles/PMC7610201/), *The BMJ* 371:m3811. The review provides evidence for studying heat exposure and birthweight. The assumed relationship between maternal age and birthweight was specified for the synthetic data, rather than taken from this review. The comparison of 10 versus 5 hot days during the third trimester was also chosen for the example.
+[^chersich-evidence]: Chersich et al. (2020), [“Associations between high temperatures in pregnancy and risk of preterm birth, low birth weight, and stillbirths”](https://pmc.ncbi.nlm.nih.gov/articles/PMC7610201/), *The BMJ* 371:m3811. [DOI 10.1136/bmj.m3811](https://doi.org/10.1136/bmj.m3811). The review provides evidence for studying heat exposure and birthweight. The assumed relationship between maternal age and birthweight was specified for the synthetic data, rather than taken from this review. The comparison of 10 versus 5 hot days during the third trimester was also chosen for the heat-and-birthweight study.
 
 <!-- prompt:literature-synthesis -->
 ::: {#request-literature-synthesis .prompt}

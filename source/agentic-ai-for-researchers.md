@@ -787,7 +787,7 @@ A *hook* runs an action when a specified event occurs. For example, suppose you 
 
 How does a mother’s exposure to heat during pregnancy relate to her baby’s birthweight, and does that relationship vary with maternal age? This question connects the following chapters. An agent can help develop it, examine the evidence, and build an analysis whose results can be checked and reproduced.
 
-The example uses 1,200 synthetic birth records. Each record contains the mother’s age and smoking status, the number of hot days she experienced during the third trimester, and the baby’s birthweight in grams. You can inspect the saved files without installing additional software.
+The heat-and-birthweight study uses 1,200 synthetic birth records. Each record contains the mother’s age and smoking status, the number of hot days she experienced during the third trimester, and the baby’s birthweight in grams. You can inspect the saved files without installing additional software.
 
 [Download the complete synthetic research project](resources/heat-birthweight.zip){.download-button download="heat-birthweight.zip"}
 
@@ -875,7 +875,7 @@ For a systematic review, involve a librarian or information specialist in design
 
 ## Search and verify references {#verify-citations}
 
-Ask the agent to record which databases and search services it used. For this example, it can search [PubMed](https://pubmed.ncbi.nlm.nih.gov/) for health research and [OpenAlex](https://openalex.org/) for work across disciplines, then use [Crossref](https://www.crossref.org/) to verify DOI metadata. It should report any databases or full texts it could not access, including material available through your institution that it cannot retrieve directly.
+Ask the agent to record which databases and search services it used. For the heat-and-birthweight study, it can search [PubMed](https://pubmed.ncbi.nlm.nih.gov/) for health research and [OpenAlex](https://openalex.org/) for work across disciplines, then use [Crossref](https://www.crossref.org/) to verify DOI metadata. It should report any databases or full texts it could not access, including material available through your institution that it cannot retrieve directly.
 
 Have the agent resolve each journal article's DOI and compare the title, authors, year, and publication with publisher or registry metadata. A failed lookup needs investigation: a real paper registered with [DataCite](https://datacite.org/) can be missed by a verifier that checks only Crossref. For work without a DOI, the agent should verify an alternative such as a PMID, arXiv identifier, or stable publisher record. It should also check for corrections, retractions, and duplicate preprint/published versions, keeping unverified leads separate from verified references.
 
@@ -891,14 +891,14 @@ Have the agent save search queries, dates, and unmodified results alongside its 
 
 A verified reference establishes which paper was found. To assess what it supports, have the agent connect each proposed claim to a passage, table, or figure. Ask it to record whether it read the title, abstract, or full text. If the agent cannot find how a study measured heat exposure, it should flag that question for further checking. It should not assume the authors failed to report it.
 
-The table illustrates this with Chersich and colleagues' 2020 systematic review of high temperatures in pregnancy and birth outcomes ([DOI: 10.1136/bmj.m3811](https://doi.org/10.1136/bmj.m3811)). The entries draw on the review's abstract and full-text results, rather than a new literature search.[^chersich-evidence]
+The table shows how to check two proposed claims about heat exposure and birth outcomes against the abstract and full-text results of a single systematic review.[^chersich-evidence]
 
 | Proposed claim | Source location and finding | Use in this project |
 |---|---|---|
 | Higher temperatures have been associated with lower birthweight. | Abstract, Results: 18 of 28 birthweight studies reported a reduction; results varied considerably. | Motivate the question while retaining the variation across studies. |
 | Heat-related birth outcomes can be treated as one interchangeable measure. | Results distinguish preterm birth, birthweight, and stillbirth. | A finding that heat exposure is associated with preterm birth does not directly answer the question about mean birthweight. |
 
-[^chersich-evidence]: Chersich et al. (2020), [“Associations between high temperatures in pregnancy and risk of preterm birth, low birth weight, and stillbirths”](https://pmc.ncbi.nlm.nih.gov/articles/PMC7610201/), *The BMJ* 371:m3811. The review provides evidence for studying heat exposure and birthweight. The assumed relationship between maternal age and birthweight was specified for the synthetic data, rather than taken from this review. The comparison of 10 versus 5 hot days during the third trimester was also chosen for the example.
+[^chersich-evidence]: Chersich et al. (2020), [“Associations between high temperatures in pregnancy and risk of preterm birth, low birth weight, and stillbirths”](https://pmc.ncbi.nlm.nih.gov/articles/PMC7610201/), *The BMJ* 371:m3811. [DOI 10.1136/bmj.m3811](https://doi.org/10.1136/bmj.m3811). The review provides evidence for studying heat exposure and birthweight. The assumed relationship between maternal age and birthweight was specified for the synthetic data, rather than taken from this review. The comparison of 10 versus 5 hot days during the third trimester was also chosen for the heat-and-birthweight study.
 
 <!-- prompt:literature-synthesis -->
 ::: {#request-literature-synthesis .prompt}
@@ -1078,21 +1078,73 @@ For setup and recovery instructions, see [Chapter 9: Keep unattended jobs moving
 
 # 14. Test the analysis against known truth {#simulation}
 
-Simulation can check whether the code an agent has written runs successfully and whether a candidate estimator has desirable statistical properties under conditions relevant to the study. Those are different questions. Code can follow the specification and run without error while producing biased estimates or unreliable uncertainty intervals.
+Simulation can check whether the code an agent has written runs successfully and whether a candidate estimator has desirable statistical properties under conditions relevant to the study. Those are different questions. Code can follow the study specification and run without error while producing biased estimates or unreliable uncertainty intervals.
 
-In the heat-and-birthweight example ([Chapter 10: The example research project](#example-project)), the agent generates synthetic datasets with known relationships between maternal age, heat exposure, and birthweight. By varying those relationships and repeating the prescribed analysis, it can assess when the method produces reliable estimates and uncertainty intervals.
+In the heat-and-birthweight study ([Chapter 10: The example research project](#example-project)), the researchers want to know how mean birthweight differs between 10 and 5 hot days during the third trimester. Fitting the planned model to the study data gives an estimate and an uncertainty interval. Because the true difference is unknown, that fit alone cannot tell you how accurate this estimate is or whether the model tends to overstate or understate the difference. In a simulation, you specify how heat affects birthweight, so you can calculate the true difference and check the model's estimates against it.
 
 ## Check that the code runs from inputs to outputs {#simulation-execution}
 
-Build on the smoke test in [Chapter 13: Build a modular analysis workflow](#research-workflows). Ask the agent to generate a small synthetic dataset with the variables and formats the code expects, then run it through the complete workflow. For the birthweight example, that means preparing the analysis data, fitting the statistical model, calculating contrasts, and producing the required tables and figures. Have the agent fix errors, missing outputs, and failures between steps before repeating the run.
+Build on the smoke test in [Chapter 13: Build a modular analysis workflow](#research-workflows). Ask the agent to run the complete workflow once on a synthetic dataset that meets the study requirements, including any requirement for sample size. In the heat-and-birthweight study, the agent uses all 1,200 births to prepare the analysis data, fit the model, calculate the contrasts, and produce the required tables and figures. If a step fails or an output is missing, have the agent fix the problem and repeat the test.
 
-Synthetic data also let the agent exercise conditions the code needs to handle. For example, it can insert missing birthweights to check that the analysis stops when a birthweight is missing. These functional checks establish whether the code completes the required steps for the supplied inputs. Assessing the estimator's statistical properties requires repeated datasets with known truth.
+Then test what happens when an input violates a requirement. Have the agent clear one birthweight in a copy of the synthetic data and confirm that the analysis stops before fitting the model. Silently dropping that birth and counting a fit based on 1,199 records as a success would hide the fact that the planned analysis could not be completed. If your study is designed to examine missing outcomes, specify how the analysis should handle them and test that rule instead.
 
-## Choose the scenarios for evaluating the estimator {#calibration-example}
+## Define an estimand for your research question {#simulation-estimand}
 
-The methodological question is how well the proposed analysis performs under conditions that could matter for the study. You identify those conditions; the agent can help turn them into simulation scenarios and explain what each would reveal. In other projects, the simulation scenarios might vary in sample size, the amount of missing data, measurement error, or dependence among observations.
+An *estimand* is the quantity that would answer your research question, such as a mean difference or a risk ratio. Describe it clearly before choosing an *estimator*, the rule you will use to estimate it from data. For a risk ratio, one such estimator is its posterior mean under a Bayesian regression model.
 
-The birthweight example examines three scenarios. In each repetition, the agent generates new birthweights while keeping the 1,200 individuals' maternal ages, smoking indicators, and heat exposures fixed. All three scenarios retain a curved relationship between maternal age and birthweight. They differ in how heat exposure affects birthweight, while the prescribed analysis allows the heat effect to change linearly with age.
+Suppose you want to know the average birthweight of babies born in a particular region and year. Birthweight is the outcome, the babies born there that year are the population, and the mean is the *summary measure* you chose to describe birthweight in that population.
+
+Some questions also involve a comparison. If you want to know how birthweight varies with heat exposure, you need to say which exposure levels you want to compare and how you will express the difference. For example, you might compare 10 versus 5 hot days during the third trimester and express the contrast as a difference in mean birthweight in grams. The table below sets out the choices that define an estimand for either kind of question.
+
+| What to specify | Questions to answer |
+|:------------------------------|:--------------------------------------------------------------------|
+| Target population and unit | Who or what does the question concern? Is the unit a person, a household, a school, an event, or something else? |
+| Outcome or characteristic and timing | What are you trying to describe or explain? In what units, and at what point or over what period? |
+| Exposure, treatment, or other comparison, if relevant | What exposure or treatment does the question concern, and over what period? Which groups, exposure levels, time points, or interventions are you comparing? Does the question concern an observed difference or what would happen if the same target population experienced each condition? |
+| Summary measure and averaging | Would a mean, a proportion, a difference in means, a risk ratio, or another summary answer the question? If you average across people or groups, whose distribution determines that average? |
+
+: What to specify when defining an estimand
+
+Some questions require further choices. Suppose a clinical trial assigns participants to one of two treatments and allows them to switch during follow-up. Do you want to compare outcomes under the two initial assignments, with switching allowed? Or do you want to know how outcomes would differ if everyone stayed on their assigned treatment throughout follow-up?[^simulation-estimand-kahan]
+
+Given whom you observed and what you measured, can you estimate the quantity your research question asks about? If you can, state any assumptions you need and choose an estimator for that quantity. If you can estimate only related quantities, identify them and explain what you would have to assume to draw a conclusion about your target estimand from them. If you cannot justify those assumptions, state what the data can establish and what remains unknown.[^simulation-estimand-lundberg]
+
+In the [heat-and-birthweight study's scientific specification](#example-specification), the primary estimand is the difference in mean birthweight, in grams, between 10 and 5 hot days in the third trimester, averaged over the age and smoking distribution of the 1,200 synthetic individuals. That average answers one part of the research question. To ask whether the association differs by maternal age, the study also estimates the difference at ages 22, 28, and 36. The simulation rules let you calculate the true birthweight difference for the sample as a whole and at each of the three ages. You can then check how well the analysis recovers each of those differences.
+
+[^simulation-estimand-lundberg]: Lundberg, Johnson, and Stewart (2021), [“What Is Your Estimand? Defining the Target Quantity Connects Statistical Evidence to Theory”](https://doi.org/10.1177/00031224211004187), *American Sociological Review*.
+
+[^simulation-estimand-kahan]: Kahan and Devane (2026), [“Estimands: what they are and why we should use them”](https://doi.org/10.1016/j.jclinepi.2025.112054), *Journal of Clinical Epidemiology*. Table 1 describes the five attributes.
+
+## Decide what to vary when evaluating estimators {#calibration-example}
+
+Start with what you want to learn about each estimator. That question guides which conditions you want to compare and what should vary each time you generate a dataset.[^simulation-design] Each set of conditions and rules for generating data defines a *scenario*. Generating one dataset under those rules and applying the planned analysis to it is one *repetition*.
+
+In the heat-and-birthweight study, the scenarios differ in how heat exposure affects birthweight. Every dataset uses the same maternal ages, smoking indicators, and heat exposures for the same 1,200 individuals. Within each scenario, the agent generates new birthweights at each repetition. Keeping those records fixed means that differences in performance across scenarios cannot be explained by a change in the mix of people or exposures.
+
+In a trial, you might want treatment assignment itself to vary. Suppose you want to know how precisely you can estimate a treatment effect when relatively few participants receive treatment. You could give each participant a 20% chance of receiving treatment in one scenario and a 50% chance in another, keeping the sample size and the rules for generating outcomes the same. Within either scenario, the probability stays fixed, but who receives treatment varies between repetitions.
+
+The table below shows what can vary between repetitions of a simulation and why you might choose to vary it. Ask the agent to explain which parts of your study each choice would preserve and which parts it would generate anew.
+
+| What varies between repetitions | Why you might choose to vary it |
+|:----------------------------------------------|:------------------------------------------------------|
+| Outcomes only. Generate outcomes for the same individuals, keeping their covariates and exposures fixed. | To learn how the estimator performs for the mix of people and exposures in your study, preserving the observed combinations of predictors. |
+| Which individuals or groups are sampled. Resample whole participants or, if the study samples schools or clinics, resample groups. | To account for variation in who enters the sample while retaining the characteristics recorded together for each person or group. |
+| Who receives an exposure or treatment, or how much they receive. Generate exposure under a specified assignment rule. | To account for variation from treatment allocation in a trial or from how exposure arises in an observational study. |
+| Covariates, exposures, and outcomes together. Generate values under rules that specify how these variables relate to one another. | To evaluate the estimator when you know how confounding arises, or to compare conditions in which predictors are more or less strongly correlated. |
+| Variation shared within groups or across repeated measurements. For example, generate a clinic effect shared by patients at that clinic. | To assess whether uncertainty intervals have the intended coverage when patients at one clinic have similar outcomes, or when measurements on one person are correlated. |
+| Which values are missing or how accurately they are measured. Generate missing observations or measurement errors in each dataset. | To assess how the planned analysis performs with the kinds of incomplete records or imperfect measurements you expect in practice. |
+
+: Choosing what to vary in a simulation
+
+You can combine several of these choices in one simulation. For example, you might sample participants with replacement from an existing dataset, keeping each person's exposure and covariates together. You can then use those values to generate a new outcome for each sampled participant under a rule that specifies the exposure effect.[^franklin-plasmode]
+
+You can also set exposure directly. To compare mean outcomes under two fixed doses, you might give everyone one dose in the first scenario and the other dose in the second. Each dataset gives you an estimate of mean outcome at one dose. To estimate the difference between doses, compare the means across the two scenarios.
+
+The heat-and-birthweight study compares three scenarios, each with its own rule for generating birthweights. All three use the same curved relationship between maternal age and expected birthweight in the absence of heat exposure. They differ in whether heat affects birthweight and how that effect varies with age. Within each scenario, only the birthweight outcomes are drawn anew at each repetition. The agent applies the same estimator to every dataset, fitting a model in which the heat effect can change linearly with maternal age.
+
+[^simulation-design]: Morris, White, and Crowther (2019), [“Using simulation studies to evaluate statistical methods”](https://doi.org/10.1002/sim.8086), *Statistics in Medicine*. Section 3.2 explains how the aims of a simulation study guide the choice of data-generating rules. The paper also covers estimands, methods, performance measures, and Monte Carlo uncertainty.
+
+[^franklin-plasmode]: Franklin, Schneeweiss, Polinski, and Rassen (2014), [“Plasmode simulation for the evaluation of pharmacoepidemiologic methods in complex healthcare databases”](https://pmc.ncbi.nlm.nih.gov/articles/PMC3935334/), *Computational Statistics & Data Analysis*. Section 2.5 describes the resampling and simulation steps.
 
 | Scenario | How the data are generated | What the comparison examines |
 |:----------------------|:------------------------------------------|:----------------------------------|
@@ -1100,34 +1152,28 @@ The birthweight example examines three scenarios. In each repetition, the agent 
 | Linear change with age | The heat effect changes linearly with maternal age, as the analysis assumes. | Performance when the fitted statistical model represents the simulated relationships. |
 | Nonlinear change with age | The heat effect also changes quadratically with maternal age. | Performance when the fitted interaction cannot fully represent the simulated relationship. |
 
-Before evaluating the estimator, have the agent check that the data generator can produce plausible values for the study variables. For birthweight, this includes positive values and a defensible distribution and spread. Check relevant constraints between variables too. The example uses positive, right-skewed birthweights; a real study needs scenarios justified by its scientific knowledge and data.
+In your own study, draw on your knowledge of the subject and the available data to justify the scenarios you choose. Before evaluating an estimator, have the agent check that the generated values have plausible ranges and distributions and that relationships between variables make sense. In the heat-and-birthweight study, for instance, birthweights must be positive, and the spread of weights should be plausible for births with similar characteristics.
 
-Have the agent calculate the true quantities being estimated directly from the data-generating rules and check those calculations separately from the fitting code. For this example, it calculates mean birthweight at 10 and 5 hot days before adding random variation, then averages the differences over the specified individuals. If the agent uses the same faulty calculation for both the estimate and the value used to check it, the two can agree even though both are wrong.
-
-Have the agent record the approved scenarios, true quantities, number of repetitions, and evaluation criteria in a simulation specification linked from `SPECIFICATION.md`.[^simulation-design] It should keep simulated inputs and results separate from the primary analysis files.
-
-[^simulation-design]: Morris, White, and Crowther (2019), [“Using simulation studies to evaluate statistical methods”](https://doi.org/10.1002/sim.8086), *Statistics in Medicine*, provide guidance on specifying a simulation study's aims, data-generating mechanisms, estimands, methods, and performance measures, and on reporting Monte Carlo uncertainty.
+For each scenario, work out the true value of the quantity you want to estimate. In the heat-and-birthweight study, the agent uses the scenario's rule to calculate each individual's expected birthweight at 10 hot days and again at 5 hot days. It subtracts the 5-day weight from the 10-day weight for each individual, then averages those differences across all 1,200 individuals. That average is the true sample-average difference against which the study compares its estimates.
 
 <details class="guide-example">
-<summary>How the example generates outcomes and calculates truth</summary>
+<summary>Simulating outcomes and calculating true contrasts in the heat-and-birthweight study</summary>
 
-The simulation's performance results concern the fixed covariate values of the 1,200 synthetic individuals. The generator uses positive, right-skewed noise with spread increasing with the conditional mean. The download labels the three scenarios `null`, `main`, and `curved`.
+To simulate a birthweight, the agent multiplies the expected weight for that record under the scenario by a positive, right-skewed random factor with a mean of one. The resulting birthweight can fall below or above its expected value, with a longer tail toward higher weights. Records with higher expected birthweights have more variation in grams across repetitions. The download labels the three scenarios `null`, `main`, and `curved`.
 
-For each scenario, the true sample contrast averages the difference between conditional mean birthweight at 10 and 5 hot days over the saved individuals. Age-specific truth uses the stated age and the sample's smoking distribution. The estimator includes quadratic age, a linear heat-by-age interaction, and smoking, with HC3 covariance and normal-reference intervals. It is unchanged across scenarios.
+To calculate the true contrast at age 28, the agent evaluates the scenario's rule at age 28 for all 1,200 individuals, retaining each person's smoking status. It averages the expected differences between 10 and 5 hot days, then repeats the calculation at ages 22 and 36.
 
-A separate calculation can check the implementation of a reported contrast. With age centered at 28, the fitted model's 10-minus-5-day difference at age 28 is five times its heat coefficient. Ask the agent to compare that expression with the contrast obtained from predictions. This checks the contrast calculation; the repeated simulation assesses its statistical performance.
+The fitted model includes linear and quadratic terms for maternal age, the number of hot days, a linear heat-by-age interaction, and smoking status. The analysis uses HC3 standard errors and a normal approximation to calculate 95% confidence intervals. Because the model centers maternal age at 28, the fitted difference between 10 and 5 hot days at that age equals five times the heat coefficient. The study checked that this calculation agreed with the difference obtained from the model's predictions.
 
 The [project download](resources/heat-birthweight.zip) contains generator code, parameters, independent truth calculations, random seeds, and the simulation specification. A different design may require numerical integration or a large reference population to approximate truth; have the agent record that approximation and its uncertainty.
 
 </details>
 
-## Have the agent evaluate repeated datasets {#simulation-repetitions}
+## Choose performance measures and the number of repetitions {#simulation-performance-measures}
 
-Within each scenario, have the agent repeatedly generate a dataset, run the prescribed analysis, and save the estimates, uncertainty intervals, and any failures. Have it use a different random seed for each repetition and record the seed even if the analysis fails. With that seed, the same code can generate the same dataset again so you can investigate a failure or an unexpected estimate. The estimator stays unchanged throughout that evaluation. A single estimate can differ from the truth through sampling variation; repeated datasets show how the method behaves across those variations.
+Once you know the true value in each scenario, you need a way to summarize how the estimates and uncertainty intervals compare with that value across repetitions. Ask the agent to propose performance measures suited to the quantity you want to estimate and any decision you will make from it. For instance, if you plan to report evidence of a heat effect when an interval excludes zero, you will want to know how often the interval excludes zero both when an effect exists and when it does not.
 
-![](figures/known-answer-check.svg){#fig-known-answer-check .tall fig-alt="A simulation specification sets scenarios and acceptance criteria. Within each scenario, repeatedly generate data, run the prescribed analysis, and save results. Independently calculated true quantities feed the evaluation. Confidence intervals and summaries of bias, coverage, power, and false positives reveal performance across scenarios; crosses mark missed criteria and question marks indicate that Monte Carlo uncertainty overlaps a cutoff."}
-
-Agree on the performance measures before launching the repetitions. Ask the agent to propose measures suited to the quantities being estimated and any decision rules the study will use. The table below summarizes common choices.
+The first frequency is the decision rule's power, and the second is its false-positive rate. The table below includes both measures, along with others you might choose if your main concern is how close estimates are to the truth or how often intervals contain it.
 
 | Measure | What it tells you |
 |:----------------------------|:---------------------------------------------------------------------|
@@ -1138,30 +1184,44 @@ Agree on the performance measures before launching the repetitions. Ask the agen
 | Power and false-positive rate | How often a specified decision rule detects an effect when one exists, or declares one when none exists. |
 | Failure rate | How often the analysis fails to produce an estimate or interval. |
 
-With a finite number of repetitions, running the same simulation with new random draws can give a different estimate of coverage. This variation is called *Monte Carlo error*. With 400 independent repetitions and estimated coverage near 95 percent, the *Monte Carlo standard error* is about 1.1 percentage points. More repetitions reduce this standard error. Have the agent choose enough repetitions to distinguish differences that matter for the methodological decision and report the remaining uncertainty. For example, if the false-positive rate is near 5%, the approximate 95% margin of error changes as follows.
+: Measures of estimator performance
+
+Agree on what would count as acceptable performance. The heat-and-birthweight study sets a maximum false-positive rate of 5%. In the scenario with no heat effect, any 95% confidence interval for the birthweight difference that excludes zero counts as a false positive.
+
+Choose enough repetitions to judge that 5% cutoff with the precision you need. Even under the same rules, a second batch of repetitions can give a different estimate of the false-positive rate. This variation from using a finite number of repetitions is called *Monte Carlo error*. For a rate near 5%, the *Monte Carlo standard error* is about 1.1 percentage points with 400 independent repetitions. That gives an approximate 95% margin of error of ±2.1 percentage points. The table shows how much that margin narrows with more repetitions.
 
 ::: {.full-width-table}
-| Independent repetitions | Margin of error (percentage points) |
+| Independent repetitions | Approximate 95% margin of error for the false-positive rate (percentage points) |
 |-----------------------------------------:|----------------------------------------------------------:|
 | 400 | ±2.1 |
 | 2,000 | ±1.0 |
 | 10,000 | ±0.43 |
 :::
 
-In the scenario with no heat effect, 24 of the 400 confidence intervals for the heat effect at maternal age 28 excluded zero. That gives a false-positive rate of 6% (95% Monte Carlo interval, 4.1%–8.8%) and coverage of 94% from the same 24 misses. The simulation run leaves open whether the false-positive rate exceeds 5%.
+Have the agent write the approved simulation design in a separate file and link to it from `SPECIFICATION.md`, the [project context file](#project-records) that records the study's current scientific requirements. In that simulation specification, describe what changes between scenarios. For each scenario, state what stays fixed across repetitions, what varies, and how each dataset is generated. Name each estimand, explain how its true value is calculated, and specify which estimators you will evaluate.
+
+Record how many repetitions you chose and why, which performance measures you will report, and what counts as acceptable performance. Specify how you will account for failed fits and what you will conclude if Monte Carlo uncertainty spans a cutoff. Keep simulated inputs and results separate from the primary analysis files.
+
+## Have the agent evaluate repeated datasets {#simulation-repetitions}
+
+Once you've approved the simulation specification, you're ready to see how each estimator performs under the conditions you chose. If a fit fails or an estimate looks surprising, you may want to examine the dataset that produced it. A random seed determines the sequence of draws used to generate that dataset, so the same code and seed let you recreate it. Failed fits also matter when you interpret the results. An estimator may give accurate estimates on the datasets it can handle and still fail too often to be useful.
+
+Give the agent the following instructions to run the simulation and report its results. The diagram below the prompt shows the full sequence, from specifying the scenarios to evaluating the estimators across repeated datasets.
 
 <!-- prompt:simulation-plan -->
 ::: {#request-simulation-plan .prompt}
-> Using `SPECIFICATION.md`, propose simulation scenarios relevant to this study and criteria for acceptable bias, coverage, power, and false positives. Choose the number of repetitions for the precision we need, and explain how to judge a result whose Monte Carlo interval crosses a cutoff. Explain how each dataset will be generated and how the true quantities will be calculated independently of the fitting code. Check that the generator produces plausible values and variability. After I approve the simulation specification, test one complete run, then evaluate repeated datasets in each scenario without changing the estimator. Use a different random seed for each repetition and save it with the result or failure record. Save estimates, intervals, and failed runs; report performance and its Monte Carlo uncertainty. Keep simulation files separate from the primary analysis and propose any methodological changes for my decision.
+> Read the approved simulation specification linked from `SPECIFICATION.md`. Test one complete run in each scenario. Check that the data generator produces the ranges, variation, and relationships specified for that scenario. If the checks pass, run the planned repetitions for each scenario and apply each approved estimator to the same datasets. Use a different random seed for each repetition and save it with the estimates and intervals or the reason a fit failed.
+>
+> Report how many fits succeeded and how many failed for each estimator in each scenario. If you calculate bias or coverage using only successful fits, say so. Compare the estimates with the true values defined by each scenario's rules. Summarize performance using the agreed measures, report their Monte Carlo uncertainty, and identify which criteria were met, missed, or remain inconclusive.
 :::
 <!-- /prompt:simulation-plan -->
 
-Have the agent retain failed runs and report their number alongside the successful ones. If performance summaries exclude failures, it should state that explicitly: results from successful fits alone can make an unstable estimator look reliable.
+![](figures/known-answer-check.svg){#fig-known-answer-check .tall fig-alt="A simulation specification sets scenarios and acceptance criteria. Within each scenario, repeatedly generate data, run the prescribed analysis, and save results. Independently calculated true quantities feed the evaluation. Confidence intervals and summaries of bias, coverage, power, and false positives reveal performance across scenarios; crosses mark missed criteria and question marks indicate that Monte Carlo uncertainty overlaps a cutoff."}
 
-## Use the results to assess and revise the method {#simulation-decisions}
+## Use the results to decide whether to revise the estimator {#simulation-decisions}
 
 <!-- example:simulation-results -->
-All 1,200 fits in the saved simulation completed without failure: 400 repetitions in each of the three scenarios. Yet when the heat effect changed nonlinearly with age, the estimated difference in mean birthweight between 10 and 5 hot days at maternal age 28 had bias of 28.3 g, and its nominal 95% intervals contained the true value in only 75.8% of repetitions. The code ran successfully, but the prescribed method's statistical performance was poor for this quantity in this scenario. The sample-average contrast performed much better, so examining only that average would have concealed the problem at age 28. In the linear scenario, power to detect the 40 g difference at age 28 was only 41% with 1,200 births.
+All 1,200 fits in the heat-and-birthweight study succeeded. When the heat effect changed nonlinearly with age, the true difference in mean birthweight between 10 and 5 hot days at maternal age 28 was -40 g. Across 400 repetitions the estimates averaged -11.7 g, a bias of +28.3 g toward zero. The nominal 95% intervals contained the true difference in only 75.8% of repetitions. With a bias of +2.4 g and coverage of 93.5%, the sample-average contrast alone would have given little indication of the problem at age 28. The age-specific results give you a reason to test a model that allows the heat effect to vary more flexibly with maternal age.
 
 ![](figures/simulation-performance.svg){#fig-simulation-performance fig-alt="Saved simulation results compare bias and interval coverage across three scenarios. The age-28 contrast performs poorly when the heat effect changes nonlinearly with age, while the sample-average contrast performs better. Bars show Monte Carlo uncertainty, not birthweight confidence intervals."}
 
@@ -1169,11 +1229,11 @@ All 1,200 fits in the saved simulation completed without failure: 400 repetition
 :::
 
 <details class="guide-example">
-<summary>Read the numerical results</summary>
+<summary>Numerical results for the heat-and-birthweight study</summary>
 
 The table shows two of the four reported quantities. Coverage is the proportion of 95% confidence intervals containing the true contrast; the last column reports Monte Carlo uncertainty in that proportion. The project download includes every quantity, repetition, and failure check.
 
-| Scenario | Quantity | Truth (g) | Bias (g) | Coverage | Monte Carlo 95% interval |
+| Scenario | Quantity | Truth (g) | Bias (g) | Coverage | 95% Monte Carlo interval for coverage |
 |:-----------------------|:--------------|----------:|---------:|------------:|:--------------------------|
 | No heat effect | Sample average | 0.0 | -0.2 | 94.5% | 91.8%–96.3% |
 | No heat effect | Age 28 | 0.0 | 0.1 | 94.0% | 91.2%–95.9% |
@@ -1184,11 +1244,17 @@ The table shows two of the four reported quantities. Coverage is the proportion 
 
 </details>
 
+The linear scenario reveals a different limitation. At age 28, the estimates averaged -39.0 g for a true difference of -40 g, and 94.8% of the intervals contained that value. With 1,200 births per dataset, however, only 41% of the intervals excluded zero. Even when the model represented the heat effect correctly, power fell short of the study's 80% target.
+
 <!-- /example:simulation-results -->
 
-When performance is poor, ask the agent to investigate the data generator, truth calculation, and implementation before attributing the problem to the estimator. Preserve the failing runs. A generator that produces impossible values needs correction; an implementation error needs repair; a correctly implemented method that performs poorly may need a scientific revision.
+In the scenario with no heat effect, 24 of the 400 confidence intervals at maternal age 28 excluded zero. The estimated false-positive rate was 6%, with a 95% Monte Carlo interval of 4.1%–8.8%. That interval includes the study's 5% cutoff, so these runs leave open whether the false-positive rate exceeds it. More repetitions would give a more precise estimate of the rate.
 
-The nonlinear scenario gives a reason to evaluate a more flexible age interaction. If you approve that evaluation, have the agent compare the candidate methods across the relevant scenarios, preserving the original results. An approved change to the prescribed analysis belongs in `SPECIFICATION.md`, with its reason in `METHODOLOGY.md`; the agent then reruns the affected analysis and checks.
+Those same 24 intervals missed the true value of zero, giving 94% coverage. Its 95% Monte Carlo interval was 91.2%–95.9%, so the run leaves open whether coverage reaches the 92% minimum.
+
+Before revising an estimator, preserve the runs that exposed the problem. Have the agent check that the data generator produced plausible data, the true values were calculated correctly, and the code fitted the model you specified. If those checks pass and you decide to try an alternative, have the agent evaluate both estimators on the same simulated datasets. You can then see which differences in performance are attributable to the choice of estimator.
+
+If you approve a change to the analysis, have the agent update two project context files. It should describe the revised analysis in `SPECIFICATION.md` and add a dated entry to `METHODOLOGY.md` explaining why you approved the change. Then have it rerun the affected analysis and checks.
 
 Simulation supports conclusions about performance under the conditions examined. [Chapter 15: Check the agent with independent implementations](#checking-analysis) provides a complementary check: whether separately written implementations carry out the same scientific specification consistently.
 
@@ -1384,7 +1450,7 @@ LLMs can also generate responses as simulated participants, allowing researchers
 
 Define what the simulation needs to reproduce, then ask the agent to compare its outputs with relevant empirical results. For a team study, these might include differences in performance under particular working conditions, with estimates from comparable studies or a meta-analysis. Compare effect sizes and variation, as well as the direction of a difference. Keep some empirical comparisons out of prompt development, and do not supply the target results in the simulated participants' instructions.
 
-Agreement with one finding does not establish that simulated participants represent the target population or will respond realistically to a new intervention. A study found that LLM-generated survey responses could have averages similar to those from human respondents, while showing less variation and different associations between variables.[^synthetic-respondents] Use the comparison to state which aspects of the simulation have empirical support and which remain exploratory. More generated responses can make a simulated estimate more precise without making it a better estimate of human behavior.
+Agreement with one finding does not establish that simulated participants represent the target population or will respond realistically to a new intervention. LLM-generated survey responses can have averages similar to those from human respondents while showing less variation and different associations between variables.[^synthetic-respondents] Use the comparison to state which aspects of the simulation have empirical support and which remain exploratory. More generated responses can make a simulated estimate more precise without making it a better estimate of human behavior.
 
 [^synthetic-respondents]: Bisbee et al. (2024), [“Synthetic Replacements for Human Survey Data? The Perils of Large Language Models”](https://doi.org/10.1017/pan.2024.5), compare generated survey responses with American National Election Studies data. Their findings concern the tested surveys and LLM configurations, rather than every possible use of simulated participants.
 
@@ -2184,7 +2250,7 @@ This prompt bank brings together the same example prompts used throughout the gu
 
 **Define the study and gather evidence:** [Compare research approaches](#bank-compare-research-approaches) · [Make the research specification explicit](#bank-research-specification) · [Search and verify the literature](#bank-literature-search) · [Synthesize the papers actually read](#bank-literature-synthesis) · [Bring approved data into the project](#bank-bring-data)
 
-**Build and check the analysis:** [Build a modular analysis workflow](#bank-modular-workflow) · [Test the workflow before running the full batch](#bank-smoke-test-workflow) · [Investigate an unexpected result](#bank-investigate-result) · [Plan and run known-truth checks](#bank-simulation-plan) · [Implement the analysis independently](#bank-independent-implementation) · [Compare completed implementations](#bank-compare-implementations)
+**Build and check the analysis:** [Build a modular analysis workflow](#bank-modular-workflow) · [Test the workflow before running the full batch](#bank-smoke-test-workflow) · [Investigate an unexpected result](#bank-investigate-result) · [Run the approved simulation](#bank-simulation-plan) · [Implement the analysis independently](#bank-independent-implementation) · [Compare completed implementations](#bank-compare-implementations)
 
 **Use LLMs in the research:** [Develop an LLM labeling method](#bank-develop-labeling) · [Evaluate LLM labels on a held-out test set](#bank-evaluate-labeling) · [Assess sensitivity to prompts and LLMs](#bank-llm-sensitivity) · [Run research tasks in fresh headless sessions](#bank-controlled-llm-runs)
 
@@ -2407,14 +2473,16 @@ Explanation and checks: [Chapter 13: Build a modular analysis workflow](#request
 :::
 
 ::: {.keep-together}
-### Plan and run known-truth checks {#bank-simulation-plan .unlisted}
+### Run the approved simulation {#bank-simulation-plan .unlisted}
 
-Point the agent to: the specification and scientific scenarios or performance questions to examine.
+Point the agent to: the approved simulation specification linked from `SPECIFICATION.md`.
 
 Explanation and checks: [Chapter 14: Test the analysis against known truth](#request-simulation-plan).
 
 ::: {.prompt}
-> Using `SPECIFICATION.md`, propose simulation scenarios relevant to this study and criteria for acceptable bias, coverage, power, and false positives. Choose the number of repetitions for the precision we need, and explain how to judge a result whose Monte Carlo interval crosses a cutoff. Explain how each dataset will be generated and how the true quantities will be calculated independently of the fitting code. Check that the generator produces plausible values and variability. After I approve the simulation specification, test one complete run, then evaluate repeated datasets in each scenario without changing the estimator. Use a different random seed for each repetition and save it with the result or failure record. Save estimates, intervals, and failed runs; report performance and its Monte Carlo uncertainty. Keep simulation files separate from the primary analysis and propose any methodological changes for my decision.
+> Read the approved simulation specification linked from `SPECIFICATION.md`. Test one complete run in each scenario. Check that the data generator produces the ranges, variation, and relationships specified for that scenario. If the checks pass, run the planned repetitions for each scenario and apply each approved estimator to the same datasets. Use a different random seed for each repetition and save it with the estimates and intervals or the reason a fit failed.
+>
+> Report how many fits succeeded and how many failed for each estimator in each scenario. If you calculate bias or coverage using only successful fits, say so. Compare the estimates with the true values defined by each scenario's rules. Summarize performance using the agreed measures, report their Monte Carlo uncertainty, and identify which criteria were met, missed, or remain inconclusive.
 :::
 
 :::
@@ -2660,7 +2728,7 @@ This glossary explains the technical terms used throughout the guide, including 
 ## C {#glossary-c .unnumbered .unlisted}
 
 ::: {#term-calibration}
-*Calibration.* For predictions, agreement between predicted probabilities and observed frequencies: among cases assigned an 80 percent probability of an event, that event should occur about 80 percent of the time. In simulation studies, calibration can also mean checking whether intervals and decision rules achieve their stated coverage or error rates. [LLM confidence](#llm-confidence) and [simulation performance](#simulation-repetitions).
+*Calibration.* For predictions, agreement between predicted probabilities and observed frequencies: among cases assigned an 80 percent probability of an event, that event should occur about 80 percent of the time. In simulation studies, calibration can also mean checking whether intervals and decision rules achieve their stated coverage or error rates. [LLM confidence](#llm-confidence) and [simulation performance](#simulation-performance-measures).
 :::
 
 ::: {#term-chain-of-custody}
@@ -2706,7 +2774,7 @@ This glossary explains the technical terms used throughout the guide, including 
 ## D {#glossary-d .unnumbered .unlisted}
 
 ::: {#term-decision-rule}
-*Decision rule.* A specified rule for drawing a conclusion from results, such as reporting evidence of an effect when an interval excludes zero. Simulation can assess how often the rule reaches the intended or mistaken conclusion. [Known-truth checks](#simulation-repetitions).
+*Decision rule.* A specified rule for drawing a conclusion from results, such as reporting evidence of an effect when an interval excludes zero. Simulation can assess how often the rule reaches the intended or mistaken conclusion. [Known-truth checks](#simulation-performance-measures).
 :::
 
 ::: {#term-deny-rule}
@@ -2834,7 +2902,7 @@ This glossary explains the technical terms used throughout the guide, including 
 :::
 
 ::: {#term-monte-carlo-error}
-*Monte Carlo error.* Variation from using a finite number of random draws or simulation repetitions. The *Monte Carlo standard error* estimates how much a result, such as interval coverage, would vary across independent runs of the same simulation. [Repeated simulation and its uncertainty](#simulation-repetitions).
+*Monte Carlo error.* Variation from using a finite number of random draws or simulation repetitions. The *Monte Carlo standard error* estimates how much a result, such as interval coverage, would vary across independent runs of the same simulation. [Repeated simulation and its uncertainty](#simulation-performance-measures).
 :::
 
 ::: {#term-multimodal-llm}

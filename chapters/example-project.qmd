@@ -8,7 +8,7 @@ title: "10. The example research project"
 
 How does a mother’s exposure to heat during pregnancy relate to her baby’s birthweight, and does that relationship vary with maternal age? This question connects the following chapters. An agent can help develop it, examine the evidence, and build an analysis whose results can be checked and reproduced.
 
-The example uses 1,200 synthetic birth records. Each record contains the mother’s age and smoking status, the number of hot days she experienced during the third trimester, and the baby’s birthweight in grams. You can inspect the saved files without installing additional software.
+The heat-and-birthweight study uses 1,200 synthetic birth records. Each record contains the mother’s age and smoking status, the number of hot days she experienced during the third trimester, and the baby’s birthweight in grams. You can inspect the saved files without installing additional software.
 
 [Download the complete synthetic research project](resources/heat-birthweight.zip){.download-button download="heat-birthweight.zip"}
 

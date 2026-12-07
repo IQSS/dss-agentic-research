@@ -15,7 +15,7 @@ This prompt bank brings together the same example prompts used throughout the gu
 
 **Define the study and gather evidence:** [Compare research approaches](#bank-compare-research-approaches) · [Make the research specification explicit](#bank-research-specification) · [Search and verify the literature](#bank-literature-search) · [Synthesize the papers actually read](#bank-literature-synthesis) · [Bring approved data into the project](#bank-bring-data)
 
-**Build and check the analysis:** [Build a modular analysis workflow](#bank-modular-workflow) · [Test the workflow before running the full batch](#bank-smoke-test-workflow) · [Investigate an unexpected result](#bank-investigate-result) · [Plan and run known-truth checks](#bank-simulation-plan) · [Implement the analysis independently](#bank-independent-implementation) · [Compare completed implementations](#bank-compare-implementations)
+**Build and check the analysis:** [Build a modular analysis workflow](#bank-modular-workflow) · [Test the workflow before running the full batch](#bank-smoke-test-workflow) · [Investigate an unexpected result](#bank-investigate-result) · [Run the approved simulation](#bank-simulation-plan) · [Implement the analysis independently](#bank-independent-implementation) · [Compare completed implementations](#bank-compare-implementations)
 
 **Use LLMs in the research:** [Develop an LLM labeling method](#bank-develop-labeling) · [Evaluate LLM labels on a held-out test set](#bank-evaluate-labeling) · [Assess sensitivity to prompts and LLMs](#bank-llm-sensitivity) · [Run research tasks in fresh headless sessions](#bank-controlled-llm-runs)
 
@@ -238,14 +238,16 @@ Explanation and checks: [Chapter 13: Build a modular analysis workflow](#request
 :::
 
 ::: {.keep-together}
-### Plan and run known-truth checks {#bank-simulation-plan .unlisted}
+### Run the approved simulation {#bank-simulation-plan .unlisted}
 
-Point the agent to: the specification and scientific scenarios or performance questions to examine.
+Point the agent to: the approved simulation specification linked from `SPECIFICATION.md`.
 
 Explanation and checks: [Chapter 14: Test the analysis against known truth](#request-simulation-plan).
 
 ::: {.prompt}
-> Using `SPECIFICATION.md`, propose simulation scenarios relevant to this study and criteria for acceptable bias, coverage, power, and false positives. Choose the number of repetitions for the precision we need, and explain how to judge a result whose Monte Carlo interval crosses a cutoff. Explain how each dataset will be generated and how the true quantities will be calculated independently of the fitting code. Check that the generator produces plausible values and variability. After I approve the simulation specification, test one complete run, then evaluate repeated datasets in each scenario without changing the estimator. Use a different random seed for each repetition and save it with the result or failure record. Save estimates, intervals, and failed runs; report performance and its Monte Carlo uncertainty. Keep simulation files separate from the primary analysis and propose any methodological changes for my decision.
+> Read the approved simulation specification linked from `SPECIFICATION.md`. Test one complete run in each scenario. Check that the data generator produces the ranges, variation, and relationships specified for that scenario. If the checks pass, run the planned repetitions for each scenario and apply each approved estimator to the same datasets. Use a different random seed for each repetition and save it with the estimates and intervals or the reason a fit failed.
+>
+> Report how many fits succeeded and how many failed for each estimator in each scenario. If you calculate bias or coverage using only successful fits, say so. Compare the estimates with the true values defined by each scenario's rules. Summarize performance using the agreed measures, report their Monte Carlo uncertainty, and identify which criteria were met, missed, or remain inconclusive.
 :::
 
 :::
