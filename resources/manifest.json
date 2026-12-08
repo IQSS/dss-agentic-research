@@ -140,14 +140,14 @@
       "chapter": 16,
       "title": "Develop an LLM labeling method",
       "group": "llm",
-      "inputs": "the research question, development excerpts with their reviewed human labels, candidate LLMs, and participant or document identifiers for the development excerpts."
+      "inputs": "the research question, development excerpts approved for the chosen service and account with their reviewed human labels, candidate LLMs, and participant or document identifiers for the development excerpts."
     },
     {
       "id": "evaluate-labeling",
       "chapter": 16,
       "title": "Evaluate LLM labels on a held-out test set",
       "group": "llm",
-      "inputs": "the fixed rubric, prompt, LLM settings, held-out test excerpts, groups to compare, and acceptance criteria. Include the recorded selection probabilities if excerpts were sampled at different rates. Supply the human test labels after the predictions are saved."
+      "inputs": "the fixed rubric, prompt, LLM settings, and acceptance criteria in SPECIFICATION.md. Start a fresh evaluation session with the approved held-out excerpts, participant identifiers, groups to compare, and sampling design, including selection probabilities. Supply the human test labels after the predictions are saved."
     },
     {
       "id": "llm-sensitivity",
