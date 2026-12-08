@@ -12,7 +12,7 @@ For example, you might ask the agent to save results at full precision and repor
 
 ## Decide which conventions apply across projects {#shared-instructions}
 
-Keep both global and project instruction files to standing guidance. The global file holds the defaults you want the agent to follow across projects. When one project needs a different rule, record it in that project's instructions file. For example, your usual writing conventions might specify American spelling, while a particular journal requires British spelling.
+Keep both global and project instruction files to standing guidance. Your main instructions file holds the defaults you want the agent to follow across projects. When one project needs a different rule, record it in that project's instructions file. For example, your usual writing conventions might specify American spelling, while a particular journal requires British spelling.
 
 Save instructions that describe a recurring way of working. “Preserve the existing software environment and explain any required package change” is more useful than “be reproducible.” A good shared instruction tells the agent what to do in a recognizable situation. It should leave study-specific choices to the project.
 
@@ -27,7 +27,7 @@ For example, your global `DESIGN.md` might specify the typefaces and colors you 
 
 ## Organize detailed guidance by subject {#specialist-conventions}
 
-Your main instructions file (`CLAUDE.md` or `AGENTS.md`) holds shared defaults and gives the agent paths to specialist files, with instructions on when to read them. Keep the global instruction file and its specialist files current by revising rules in place and updating inventories when tools or project locations change. Give each specialist file a clear purpose. The following examples cover common research needs; add the files that are useful to your work.
+Your main instructions file (`CLAUDE.md` or `AGENTS.md`) holds shared defaults and gives the agent paths to specialist files, with instructions on when to read them. Keep your main instructions file and its specialist files current by revising rules in place and updating inventories when tools or project locations change. Give each specialist file a clear purpose. The following examples cover common research needs; add the files that are useful to your work.
 
 | Global file | When to consult it | Example content |
 |:---------------------|:-------------------------|:---------------------------------------------------|
@@ -39,11 +39,11 @@ Your main instructions file (`CLAUDE.md` or `AGENTS.md`) holds shared defaults a
 | `TOOLCHAIN.md` | Choosing, using, or maintaining software tools. | Available tools, their configurations, and how they are maintained. |
 | `WORKSPACE.md` | Finding a project or shared input. | Project purposes, folder locations, and dependencies between projects. |
 
-Start with the conventions you repeatedly explain. Separate a topic when its detail makes the global instruction file hard to read. For instance, a manuscript edit needs the writing guidance but may not need several pages of statistical conventions. These filenames do not cause the agent to load their contents automatically; the main instructions (see below) must point to them.
+Start with the conventions you repeatedly explain. Separate a topic when its detail makes your main instructions file hard to read. For instance, a manuscript edit needs the writing guidance but may not need several pages of statistical conventions. These filenames do not cause the agent to load their contents automatically; the main instructions (see below) must point to them.
 
 ## Have the agent create and use global user instructions {#configure-shared-instructions}
 
-In [`Claude Code`](https://code.claude.com/docs/en/overview), global user instructions live in `~/.claude/CLAUDE.md`, outside individual project folders.[^shared-instruction-location] Here, `~` means your home folder. Ask the agent to create or update this file from the app, using the practices you describe or examples of work you have accepted.
+In [`Claude Code`](https://code.claude.com/docs/en/overview), your main instructions file is `~/.claude/CLAUDE.md`, outside individual project folders.[^shared-instruction-location] Here, `~` means your home folder. Ask the agent to create or update this file from the app, using the practices you describe or examples of work you have accepted.
 
 <!-- prompt:shared-conventions -->
 ::: {#request-shared-conventions .prompt}

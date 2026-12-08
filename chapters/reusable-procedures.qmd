@@ -33,7 +33,7 @@ Some skills [come with `Claude Code`](https://code.claude.com/docs/en/skills#bun
 
 [^skill-collections]: Other collections include [Anthropic's skills repository](https://github.com/anthropics/skills) and [OpenAI's skills catalog](https://github.com/openai/skills). Ask the agent to check whether a candidate skill supports the app and tools you use.
 
-In [`Claude Code`](https://code.claude.com/docs/en/overview), you can start an installed skill by typing its slash command (`/skill-name`). For example, after [installing the DSS agent skills library](https://iqss.github.io/dss-agent-skills/installation.html), type `/dss-agent-skills:scaffold` to start its project setup skill. The name before the colon identifies the plugin, and `scaffold` identifies the skill. You can also ask for a skill by name. For example, a request to check a figure caption can match a skill whose description names caption review; the full instructions load when the skill is used.[^skill-use]
+In [`Claude Code`](https://code.claude.com/docs/en/overview), you can start an installed skill by typing its slash command (`/skill-name`). For example, after [installing the DSS agent skills library](https://iqss.github.io/dss-agent-skills/installation.html), type `/dss-agent-skills:scaffold` to start its project setup skill. The name before the colon identifies the plugin, and `scaffold` identifies the skill. You can also name the skill in a message. For a standalone installation, type “Use the `/scaffold` skill to set up this research project.” With the DSS plugin, use `/dss-agent-skills:scaffold` in that sentence.[^skill-use]
 
 [^skill-use]: Anthropic's [skills documentation](https://code.claude.com/docs/en/skills) explains invocation, supporting files, and when skill content loads. The description helps the agent select a skill; it is not a guarantee that it will choose or follow it correctly.
 
@@ -89,17 +89,17 @@ If you want to use the skill across papers in `Claude Code`, ask the agent to cr
 
 ## Refine and reuse the skill {#refine-skills}
 
-Try the skill on a deliberately incomplete caption for a figure in the [heat-and-birthweight example](#example-project): “Estimated birthweight differences by maternal age. Bars show uncertainty.” The [project download](resources/heat-birthweight.zip) includes the figure, `contrasts.png`, and the code that draws it, `figures.R`. When were the hot days counted? What does HC3 in the figure’s subtitle tell the reader about the intervals? The agent can check the plotting code and suggest a revision.
+Try the skill on a deliberately incomplete caption for a figure in the [heat-and-birthweight example](#example-project): “Estimated birthweight differences by maternal age. Bars show uncertainty.” The [project download](resources/heat-birthweight.zip) includes the figure, `contrasts.png`, and the code that draws it, `figures.R`. When were the hot days counted? What does HC3 in the figure’s subtitle tell the reader about the intervals? Have the agent check `data/raw/data-dictionary.md` for the exposure period and the analysis code for how the intervals were calculated before suggesting a revision.
 
 ::: {.example-output}
 **Revised caption**
 
-Estimated differences in birthweight, in grams, for 10 versus 5 hot days during the third trimester in the synthetic study. Points show estimates for the full sample and at maternal ages 22, 28, and 36 years. Horizontal lines show 95% confidence intervals calculated with HC3, a correction to standard errors that accounts for unequal variability and the influence of individual observations.
+Estimated differences in birthweight, in grams, for 10 versus 5 hot days during the third trimester in the synthetic study. Points show estimates for the full sample and at maternal ages 22, 28, and 36 years. Horizontal lines show 95% confidence intervals calculated with HC3, a correction to standard errors that accounts for unequal variability and the influence of individual observations. The dashed vertical line marks zero difference in mean birthweight between 10 and 5 hot days.
 :::
 
-![](figures/reusable-skills.svg){#fig-reusable-skills .tall fig-alt="One check-figure-captions skill reviews two figures alongside their captions. The birthweight plot needs its exposure comparison, units, and confidence intervals explained. The map of Millford in 1850 already identifies its place, period, and shading, so its caption stays as written." above="8pt" below="8pt"}
+![](figures/reusable-skills.svg){#fig-reusable-skills .tall fig-alt="One check-figure-captions skill reviews two figures alongside their captions. For the birthweight plot, the data dictionary confirms third-trimester exposure and the analysis code confirms the use of HC3-adjusted standard errors for the 95% confidence intervals. The map of Millford in 1850 already identifies its place, period, and shading, so its caption stays as written." above="8pt" below="8pt"}
 
-Try the skill again on the revised caption. It should leave the wording alone. If the agent guesses what an interval means when the source is missing, ask it to revise the skill so it brings that question back to you.
+Run the skill again on the revised caption and check whether anything in the figure still needs an explanation. If the agent guesses what an interval means when the source is missing, ask it to revise the skill so it brings that question back to you.
 
 Ask the agent to keep earlier versions when it revises a skill. When a skill helps produce or check a research result, have the agent record the skill's source and version alongside that result.
 

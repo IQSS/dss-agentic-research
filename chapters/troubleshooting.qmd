@@ -12,7 +12,7 @@ This appendix helps you resolve problems that arise when working with an agent, 
 
 | What you notice | What to ask the agent to do | Explanation |
 |:-------------------------|:----------------------------------------------------------|:-------------------|
-| An answer has no supporting evidence | Find the cited passage or saved result, correct unsupported claims, and identify anything still unresolved. | [Source support](#literature-synthesis) |
+| An answer has no supporting evidence | Find the cited passage or saved result, correct unsupported claims, and identify anything still unresolved. | [Check literature sources](#literature-synthesis) or [trace a manuscript claim](#trace-manuscript) |
 | The agent forgets earlier decisions | Reread the project context files and identify missing or outdated information. Update them from documented decisions, then use them to prepare a fresh session if needed. | [Maintaining context](#maintain-project-context) |
 | Instructions conflict with the project's current requirements | Identify the conflict and establish which instruction should apply before proposing corrections to the relevant `CLAUDE.md` or specialist file. Ask you to resolve any uncertainty, then apply the agreed correction and check the affected work. | [Maintaining global user instructions](#maintain-shared-conventions) |
 | The agent edits more than you asked it to | Stop editing and show which changes went beyond your request. Ask which changes to undo, then reverse only those you select. Preserve the work you and your collaborators have already done. | [Recovering earlier work](#project-recovery) |

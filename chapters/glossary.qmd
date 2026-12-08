@@ -151,7 +151,7 @@ This glossary explains the technical terms used throughout the guide, including 
 :::
 
 ::: {#term-headless-agent}
-*Headless agent.* An agent run with supplied instructions and inputs, without an interactive conversation. It can process cases unattended. Separate sessions do not by themselves restrict which files or tools are available. [Fresh headless sessions](#headless-agents).
+*Non-interactive mode.* An agent run with supplied instructions and inputs, without an interactive conversation. It can process cases unattended. Separate sessions do not by themselves restrict which files or tools are available. [Fresh sessions in non-interactive mode](#headless-agents).
 :::
 
 ::: {#term-held-out-data}

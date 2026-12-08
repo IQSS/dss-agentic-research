@@ -282,7 +282,6 @@ anchor-map:
   "trace-manuscript": /chapters/research-writing.qmd#trace-manuscript
   "unattended-jobs": /chapters/research-workflows.qmd#unattended-jobs
   "usage-and-context": /chapters/directing-work.qmd#usage-and-context
-  "use-existing-skill": /chapters/reusable-procedures.qmd#use-existing-skill
   "what-reaches-the-llm": /chapters/research-limits.qmd#what-reaches-the-llm
   "what-skills-add": /chapters/reusable-procedures.qmd#what-skills-add
   "when-a-separate-environment-helps": /chapters/agent-access.qmd#when-a-separate-environment-helps

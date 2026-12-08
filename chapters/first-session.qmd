@@ -23,13 +23,13 @@ Suppose you need to change the labels on a figure. You can ask the agent to edit
 
 Open `Code` using the `</>` button near the top of the sidebar if it is not already selected.
 
-In the `Code` tab, open the environment menu beside the project folder and make sure `This computer` is selected under `Local`. This lets the agent use the files and software on your Mac. If you choose an environment under `Cloud`, the agent works with the selected repository on Anthropic’s servers. Use a [cloud environment](https://code.claude.com/docs/en/claude-code-on-the-web) only if your project permits those files to be stored there.
+In the `Code` tab, open the environment menu beside the project folder and make sure `This computer` is selected under `Local`. This lets the agent use the files and software on your Mac. If you selected a project folder on your Mac, keep `This computer` selected for this walkthrough. In a `Cloud` session, you select a repository instead. A repository stores project files and their version history. The cloud session works with those files on Anthropic’s servers. Use a [cloud environment](https://code.claude.com/docs/en/claude-code-on-the-web) only if your project permits those files to be stored there.
 
 Even with `This computer` selected, the LLM runs on Anthropic’s servers. When the agent supplies project content to the LLM, it sends that information to Anthropic. [Chapter 3: Know where your data goes](#research-limits) explains what this means for your research data.
 
 The illustration below shows the `Code` tab. [Hover over a numbered control to read its explanation. On a touchscreen, tap the number; with a keyboard, use the Tab key. You can enlarge the illustration or read all the explanations below it.]{.web-only}
 
-![](figures/claude-code-app.svg){.interactive-app .tall fig-alt="The Code tab in Claude’s desktop app, with numbered controls for the project folder, execution environment, task, model, effort, permissions, usage, account, and settings." above="8pt" below="8pt"}
+![](figures/claude-code-app.svg){.interactive-app .tall fig-alt="The Code tab in Claude’s desktop app, with numbered controls for the Code view, Sessions, the project folder, execution environment, task, model, effort, permissions, usage, account, and settings." above="8pt" below="8pt"}
 
 ## Work with the agent
 
