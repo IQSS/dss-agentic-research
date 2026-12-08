@@ -1,5 +1,5 @@
 # Manuscript snapshot. CI checks generated chapters against the source hash.
 source_path: source/agentic-ai-for-researchers.md
-source_sha256: 6e44ea881dc9d6af3a55f4a5d6b2618da4786db5c60f6885f3ead3ee5661c7ee
+source_sha256: 6bfad7c677daf2da7b79a328e6d5501d01fc6851369afe77842c6fdf20a56b8b
 chapters: 23
 figures: 86

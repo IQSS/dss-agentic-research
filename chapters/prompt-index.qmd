@@ -382,12 +382,12 @@ Explanation and checks: [Chapter 18: Write and revise the manuscript](#request-r
 ::: {.keep-together}
 ### Test the proposed handoff files {#bank-reproduce-project .unlisted}
 
-Point the agent to: the proposed archive/ folder or zipped copy, its README and input list, the saved results to reproduce, and comparison tolerances.
+Point the agent to: the test directory you prepared if any files are restricted, or the proposed archive if the agent may read every file. Supply the comparison tolerances.
 
 Explanation and checks: [Chapter 19: Reproduce and hand off the research](#request-reproduce-project).
 
 ::: {.prompt}
-> Copy `archive/` into a temporary test directory outside the working project, or extract the exact zip file proposed for sharing there. Set up a separate software environment and a fresh headless agent session whose file access excludes the working project. Have that agent follow the supplied `README` using only the supplied files, listed inputs, and documented commands. Restore the recorded software versions without upgrading them. Compare rebuilt outputs with the supplied results using the agreed tolerances. Report missing files or instructions rather than filling gaps from the working project. Record failures and untested steps; do not alter the analysis or comparison criteria to force agreement.
+> Before opening, copying, or extracting the archive, ask me whether you may read every file. If any file is restricted, wait for me to prepare a temporary directory outside the working project with only the permitted files. Use only the directory I give you. If I confirm you may read the entire archive, copy `archive/` to a temporary test directory outside the working project or extract the exact zip proposed for sharing there. Set up a separate software environment and a fresh headless agent session whose access to project files is limited to the test directory. Have that agent follow the supplied `README` using only the supplied files, listed inputs, and documented commands. Restore the recorded software versions without upgrading them. Compare rebuilt outputs with the supplied results using the agreed tolerances. Report missing files or instructions rather than filling gaps from the working project. Record failures and identify any steps you could not test with the files provided. Keep the analysis and comparison criteria fixed.
 :::
 
 :::
@@ -395,12 +395,12 @@ Explanation and checks: [Chapter 19: Reproduce and hand off the research](#reque
 ::: {.keep-together}
 ### Review a proposed deposit {#bank-review-deposit .unlisted}
 
-Point the agent to: the exact files proposed for sharing, the manuscript, reproduction report, and sharing requirements.
+Point the agent to: the exact files proposed for sharing, the manuscript, reproduction report, and sharing requirements. Say whether it may read the study’s records.
 
 Explanation and checks: [Chapter 19: Reproduce and hand off the research](#request-review-deposit).
 
 ::: {.prompt}
-> Review the exact contents of `archive/` proposed for sharing against the manuscript, reproduction report, and sharing requirements. Identify confidential material, credentials, personal paths, missing files, and incomplete access instructions, including in any supplied version history. In approved storage, inspect saved statistical model fits or individual LLM responses used in the analysis for records or quoted passages. Flag restricted files for a permitted summary or instructions for recreating them. Check contributors, licenses, AI disclosure, and the manuscript version. Explain how proposed exclusions affect reproduction. Propose corrections without uploading, deleting files, or rewriting history.
+> List the saved statistical model fits and individual LLM responses in `archive/` that are proposed for sharing. If I confirm that you may read the study’s records, check those files for participant records or quoted passages. Otherwise leave them unopened. I’ll inspect them in the study’s approved environment and tell you which to include. Review the other files you’re allowed to read against the manuscript, reproduction report, and sharing requirements. Identify confidential material, credentials, personal paths, missing files, and incomplete access instructions, including in any supplied version history you may read. Flag restricted files for a permitted summary or instructions for recreating them. Check contributors, licenses, AI disclosure, and the manuscript version. Explain how proposed exclusions affect reproduction. Propose corrections without uploading, deleting files, or rewriting history.
 :::
 
 :::
