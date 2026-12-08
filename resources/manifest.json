@@ -189,14 +189,14 @@
       "chapter": 19,
       "title": "Test the proposed handoff files",
       "group": "handoff",
-      "inputs": "the proposed archive/ folder or zipped copy, its README and input list, the saved results to reproduce, and comparison tolerances."
+      "inputs": "the test directory you prepared if any files are restricted, or the proposed archive if the agent may read every file. Supply the comparison tolerances."
     },
     {
       "id": "review-deposit",
       "chapter": 19,
       "title": "Review a proposed deposit",
       "group": "handoff",
-      "inputs": "the exact files proposed for sharing, the manuscript, reproduction report, and sharing requirements."
+      "inputs": "the exact files proposed for sharing, the manuscript, reproduction report, and sharing requirements. Say whether it may read the study’s records."
     }
   ],
   "starters": [
