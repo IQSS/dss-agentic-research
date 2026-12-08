@@ -31,6 +31,12 @@ in METHODOLOGY.md.
 - Input and execution checks:
 - Known-truth scenarios and performance measures, where applicable:
 - Independent comparisons and numerical tolerances, where applicable:
+- Approved labeling criteria and acceptance thresholds, where applicable:
+
+## Linked study protocols (if applicable)
+- Approved search and screening protocol:
+- Approved simulation specification:
+- Detailed labeling protocol, if kept separately:
 
 ## Outputs to produce
 - Required tables, figures, and saved full-precision results:

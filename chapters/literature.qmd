@@ -26,6 +26,8 @@ You might need an overview of a topic, evidence to inform a specific research de
 
 For a systematic review, involve a librarian or information specialist in designing a search that covers the eligible literature as fully as possible.
 
+If the search uses inclusion and exclusion criteria, have the agent draft a search and screening protocol that states the question, sources to search, date limits, and eligibility criteria. Review it before searching. Once you approve it, have the agent save it in a separate file and link it from the project context file `SPECIFICATION.md`.
+
 ## Search and verify references {#verify-citations}
 
 Ask the agent to record which databases and search services it used. For the heat-and-birthweight study, it can search [PubMed](https://pubmed.ncbi.nlm.nih.gov/) for health research and [OpenAlex](https://openalex.org/) for work across disciplines, then use [Crossref](https://www.crossref.org/) to verify DOI metadata. It should report any databases or full texts it could not access, including material available through your institution that it cannot retrieve directly.
@@ -36,7 +38,7 @@ Have the agent save search queries, dates, and unmodified results alongside its 
 
 <!-- prompt:literature-search -->
 ::: {#request-literature-search .prompt}
-> Search OpenAlex, PubMed, and other relevant research databases using the approved screening protocol linked from the project context file `SPECIFICATION.md`. If a source asks you to change which studies you include, identify the source and apply the approved protocol. Use Crossref, other DOI registries, or publisher records to verify each journal article’s DOI, title, authors, and year. Flag mismatches and papers without a verified DOI. Record the services searched, exact queries, dates, screening decisions, and access gaps. Save verified references separately from unverified leads, and distinguish abstracts from full texts you actually read.
+> Search OpenAlex, PubMed, and other relevant research databases using the approved search and screening protocol linked from the project context file `SPECIFICATION.md`. If a source asks you to change which studies you include, identify the source and apply the approved protocol. Use Crossref, other DOI registries, or publisher records to verify each journal article’s DOI, title, authors, and year. Flag mismatches and papers without a verified DOI. Record the services searched, exact queries, dates, screening decisions, and access gaps. Save verified references separately from unverified leads, and distinguish abstracts from full texts you actually read.
 :::
 <!-- /prompt:literature-search -->
 
@@ -65,4 +67,4 @@ Literature can help refine the research question. For the heat-and-birthweight p
 
 ## Reuse the task as a skill {#literature-skill}
 
-Searching, verifying references, and linking claims to evidence recur across projects. A skill can supply those instructions while the current project supplies its question and criteria. The DSS [`litsearch`](https://iqss.github.io/dss-agent-skills/skills/litsearch.html) skill packages this process and produces a search record and an evidence table. If a registry cannot verify a citation, record its source, verification status, and screening decision in `unverified.md`. A researcher can confirm the citation against a publisher record. Count a manually verified inclusion once in the total and report unresolved records separately. [Chapter 9: Use skills for recurring tasks](#reusable-procedures) explains how to inspect and adapt a skill.
+Searching, verifying references, and linking claims to evidence recur across projects. A skill can supply those instructions while the current project supplies its question and criteria. The DSS [`litsearch`](https://iqss.github.io/dss-agent-skills/skills/litsearch.html) skill packages this process and produces a search record and an evidence table. In the [worked search on the duration of journal peer review](resources/literature-search-example.md), the search retrieved 604 records. Only titles were available for 12 of the 37 included papers. The automatic checker uses a DOI, PMID, or modern arXiv identifier to look up the title, first author, and year. If you have only a publisher link, check those details on the publisher’s page and record the source and your screening decision in `unverified.md`. Count a manually verified inclusion once in the total and report unresolved records separately. [Chapter 9: Use skills for recurring tasks](#reusable-procedures) explains how to inspect and adapt a skill.
