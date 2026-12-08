@@ -59,7 +59,7 @@ A *project scaffold* is a starting set of folders and files suited to the intend
 :::
 <!-- /prompt:scaffold-project -->
 
-Review the proposed organization and the facts entered in the project context files. Unknown methods, collaborators, or input permissions should remain questions for you. If you already have a project layout that works for you, point the agent to your template or describe the folders you want the DSS [`scaffold`](https://iqss.github.io/dss-agent-skills/skills/scaffold.html) skill to reuse. [Chapter 9: Use skills for recurring tasks](#use-existing-skill) explains how to use it.
+Review the proposed organization and the facts entered in the project context files. Unknown methods, collaborators, or input permissions should remain questions for you. If you already have a project layout that works for you, point the agent to your template or describe the folders you want it to reuse.
 
 ## Organize an existing project {#restructure-project}
 

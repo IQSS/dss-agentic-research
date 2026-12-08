@@ -17,7 +17,7 @@ This prompt bank brings together the same example prompts used throughout the gu
 
 **Build and check the analysis:** [Build a modular analysis workflow](#bank-modular-workflow) · [Test the workflow before running the full batch](#bank-smoke-test-workflow) · [Investigate an unexpected result](#bank-investigate-result) · [Run the approved simulation](#bank-simulation-plan) · [Implement the analysis independently](#bank-independent-implementation) · [Compare completed implementations](#bank-compare-implementations)
 
-**Use LLMs in the research:** [Develop an LLM labeling method](#bank-develop-labeling) · [Evaluate LLM labels on a held-out test set](#bank-evaluate-labeling) · [Assess sensitivity to prompts and LLMs](#bank-llm-sensitivity) · [Run research tasks in fresh headless sessions](#bank-controlled-llm-runs)
+**Use LLMs in the research:** [Develop an LLM labeling method](#bank-develop-labeling) · [Evaluate LLM labels on a held-out test set](#bank-evaluate-labeling) · [Assess sensitivity to prompts and LLMs](#bank-llm-sensitivity) · [Run research tasks in non-interactive mode](#bank-controlled-llm-runs)
 
 **Write and revise:** [Trace numbers into the manuscript](#bank-trace-manuscript) · [Draft and assess a manuscript section](#bank-draft-from-results) · [Draft a response from your decisions](#bank-reviewer-response)
 
@@ -257,7 +257,7 @@ Explanation and checks: [Chapter 14: Test the analysis against known truth](#req
 
 Point the agent to: the fixed specification, data dictionary, approved input files, and assigned language.
 
-Ask the current agent to prepare two fresh headless sessions, each receiving the prompt below without access to the other implementation or its results. Share original data when checking processing; an already verified dataset can be shared for a narrower analysis check.
+Ask the current agent to prepare two fresh sessions in non-interactive mode, each receiving the prompt below without access to the other implementation or its results. Share original data when checking processing; an already verified dataset can be shared for a narrower analysis check.
 
 Explanation and checks: [Chapter 15: Check the agent with independent implementations](#request-independent-implementation).
 
@@ -272,7 +272,7 @@ Explanation and checks: [Chapter 15: Check the agent with independent implementa
 
 Point the agent to: both completed implementations, their outputs, and the common specification.
 
-Ask the current agent to launch a separate fresh headless session for this comparison and give it the prompt below.
+Ask the current agent to launch a separate fresh session in non-interactive mode for this comparison and give it the prompt below.
 
 Explanation and checks: [Chapter 15: Check the agent with independent implementations](#request-compare-implementations).
 
@@ -324,14 +324,14 @@ Explanation and checks: [Chapter 16: Use LLM outputs as research data](#request-
 :::
 
 ::: {.keep-together}
-### Run research tasks in fresh headless sessions {#bank-controlled-llm-runs .unlisted}
+### Run research tasks in non-interactive mode {#bank-controlled-llm-runs .unlisted}
 
 Point the agent to: the research protocol, fixed instructions, assigned input for each case, and permitted files, tools, and services.
 
 Explanation and checks: [Chapter 16: Use LLM outputs as research data](#request-controlled-llm-runs).
 
 ::: {.prompt}
-> Prepare one fresh headless session per case, using the supplied research protocol and fixed instructions. Use `claude -p` with my usual Claude subscription. Before running any cases, check that the command uses my subscription sign-in and that no API key overrides it. Ask me to confirm that the plan includes an allowance and that usage credits are off. Stop if either check is uncertain or the allowance runs out. Check the first trial cases for any reported overage. Give each session its assigned input without conversation history from other cases. Configure and check which files, tools, and services it can access; report any access you cannot verify. Run a few cases through requesting and saving responses before launching the full collection. Save each case's inputs, raw response, failures, retries, LLM identifiers, and settings. Keep response collection separate from analysis so the saved outputs can be analyzed again without new LLM calls.
+> Prepare one fresh session in non-interactive mode per case, using the supplied research protocol and fixed instructions. Use `claude -p` with my usual Claude subscription. Before running any cases, check that the command uses my subscription sign-in and that no API key overrides it. Ask me to confirm that the plan includes an allowance and that usage credits are off. Stop if either check is uncertain or the allowance runs out. Check the first trial cases for any reported overage. Give each session its assigned input without conversation history from other cases. Configure and check which files, tools, and services it can access; report any access you cannot verify. Run a few cases through requesting and saving responses before launching the full collection. Save each case's inputs, raw response, failures, retries, LLM identifiers, and settings. Keep response collection separate from analysis so the saved outputs can be analyzed again without new LLM calls.
 :::
 
 :::
@@ -387,7 +387,7 @@ Point the agent to: the test directory you prepared if any files are restricted,
 Explanation and checks: [Chapter 19: Reproduce and hand off the research](#request-reproduce-project).
 
 ::: {.prompt}
-> Before opening, copying, or extracting the archive, ask me whether you may read every file. If any file is restricted, wait for me to prepare a temporary directory outside the working project with only the permitted files. Use only the directory I give you. If I confirm you may read the entire archive, copy `archive/` to a temporary test directory outside the working project or extract the exact zip proposed for sharing there. Set up a separate software environment and a fresh headless agent session whose access to project files is limited to the test directory. Have that agent follow the supplied `README` using only the supplied files, listed inputs, and documented commands. Restore the recorded software versions without upgrading them. Compare rebuilt outputs with the supplied results using the agreed tolerances. Report missing files or instructions rather than filling gaps from the working project. Record failures and identify any steps you could not test with the files provided. Keep the analysis and comparison criteria fixed.
+> Before opening, copying, or extracting the archive, ask me whether you may read every file. If any file is restricted, wait for me to prepare a temporary directory outside the working project with only the permitted files. Use only the directory I give you. If I confirm you may read the entire archive, copy `archive/` to a temporary test directory outside the working project or extract the exact zip proposed for sharing there. Set up a separate software environment and a fresh session in non-interactive mode whose access to project files is limited to the test directory. Have that agent follow the supplied `README` using only the supplied files, listed inputs, and documented commands. Restore the recorded software versions without upgrading them. Compare rebuilt outputs with the supplied results using the agreed tolerances. Report missing files or instructions rather than filling gaps from the working project. Save a short reproduction report listing the steps you ran, the inputs and software you used, which checks passed or failed, and any steps you could not test with the files provided. Keep the analysis and comparison criteria fixed.
 :::
 
 :::

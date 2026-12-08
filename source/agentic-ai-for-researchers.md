@@ -112,13 +112,13 @@ Suppose you need to change the labels on a figure. You can ask the agent to edit
 
 Open `Code` using the `</>` button near the top of the sidebar if it is not already selected.
 
-In the `Code` tab, open the environment menu beside the project folder and make sure `This computer` is selected under `Local`. This lets the agent use the files and software on your Mac. If you choose an environment under `Cloud`, the agent works with the selected repository on Anthropic’s servers. Use a [cloud environment](https://code.claude.com/docs/en/claude-code-on-the-web) only if your project permits those files to be stored there.
+In the `Code` tab, open the environment menu beside the project folder and make sure `This computer` is selected under `Local`. This lets the agent use the files and software on your Mac. If you selected a project folder on your Mac, keep `This computer` selected for this walkthrough. In a `Cloud` session, you select a repository instead. A repository stores project files and their version history. The cloud session works with those files on Anthropic’s servers. Use a [cloud environment](https://code.claude.com/docs/en/claude-code-on-the-web) only if your project permits those files to be stored there.
 
 Even with `This computer` selected, the LLM runs on Anthropic’s servers. When the agent supplies project content to the LLM, it sends that information to Anthropic. [Chapter 3: Know where your data goes](#research-limits) explains what this means for your research data.
 
 The illustration below shows the `Code` tab. [Hover over a numbered control to read its explanation. On a touchscreen, tap the number; with a keyboard, use the Tab key. You can enlarge the illustration or read all the explanations below it.]{.web-only}
 
-![](figures/claude-code-app.svg){.interactive-app .tall fig-alt="The Code tab in Claude’s desktop app, with numbered controls for the project folder, execution environment, task, model, effort, permissions, usage, account, and settings." above="8pt" below="8pt"}
+![](figures/claude-code-app.svg){.interactive-app .tall fig-alt="The Code tab in Claude’s desktop app, with numbered controls for the Code view, Sessions, the project folder, execution environment, task, model, effort, permissions, usage, account, and settings." above="8pt" below="8pt"}
 
 ## Work with the agent
 
@@ -252,7 +252,7 @@ For many settings, your personal project file overrides the shared project file,
 [^settings-precedence]: Anthropic's [settings precedence](https://code.claude.com/docs/en/settings#settings-precedence) explains file priority; its [permission documentation](https://code.claude.com/docs/en/permissions#settings-precedence) explains why a deny rule from one file takes precedence over an allow from another.
 
 ::: {.guide-note}
-**Keep secrets out of saved permissions.** Granting persistent approval for a command can save a command in `.claude/settings.local.json`, including any password or API key written into it.[^saved-permission-secrets] Have the agent keep this file out of [version control](#project-recovery) and shared archives, and supply credentials when commands run without writing their values into commands or output. If a credential has been exposed, revoke or replace it; deleting the file is not enough. The toolkit's [Chapter 12: Keep credentials out of research files: 1Password and direnv](https://iqss.github.io/dss-agentic-toolkit/chapters/credentials.html) explains the setup.
+**Keep secrets out of saved permissions.** Granting persistent approval for a command can save that command in `.claude/settings.local.json`, including any password or API key written into it.[^saved-permission-secrets] Have the agent keep this file out of [version control](#project-recovery) and shared archives, and supply credentials when commands run without writing their values into commands or output. If a credential has been exposed, revoke or replace it; deleting the file is not enough. The toolkit's [Chapter 12: Keep credentials out of research files: 1Password and direnv](https://iqss.github.io/dss-agentic-toolkit/chapters/credentials.html) explains the setup.
 :::
 
 [^saved-permission-secrets]: Apiiro's [November 2026 investigation](https://apiiro.com/blog/coding-agents-leaking-secrets-github-dont-ask-again) documents secrets in saved approvals. `Claude Code` normally adds the local settings file to your global `Git` ignore list when it writes the file inside a repository, but this does not protect a file `Git` already tracks. Exclude `.claude/settings.local.json` in the project's own `.gitignore` too; the shared `.claude/settings.json` can remain under version control. See Anthropic's [settings documentation](https://code.claude.com/docs/en/settings#keep-personal-settings-out-of-a-repository).
@@ -292,7 +292,7 @@ A direct instruction is usually enough to change a figure label. Investigating w
 
 ## Decide whether to plan first
 
-Use `Plan` mode when the task leaves important choices unresolved. Select it in [`Claude Code`](https://code.claude.com/docs/en/desktop), describe the intended result and constraints, and ask for the proposed approach before implementation. The plan should identify the files involved, questions that need your judgment, and checks of the completed work.
+Use `Plan` mode when the task leaves important choices unresolved. Choose `Plan` from the selector below the message box in [`Claude Code`](https://code.claude.com/docs/en/desktop). Describe the intended result and constraints, and ask for the proposed approach before implementation. The plan should identify the files involved, questions that need your judgment, and checks of the completed work.
 
 Read it for analytical assumptions as well as proposed steps. Has the agent chosen the correct input file? Will it preserve the intended sample? Does it propose replacing your statistical model with a simpler one? Resolve these questions before authorizing implementation and switching to an execution mode. For difficult work, another agent can critique the plan; [Chapter 7: Give the agent context for your project](#review-project-plan) explains how to give that reviewer enough context.
 
@@ -324,7 +324,7 @@ Start consequential research work with a capable LLM and high effort, then reduc
 
 Reading context, reasoning, and generating responses consume LLM tokens, the pieces of text introduced in [Chapter 1: How agents can help your research](#research-uses). Long inputs, extensive outputs, higher effort, and several agents working at once can use more of your allowance. The accounting depends on the LLM and your plan, so message count alone does not tell you how much remains.
 
-Click the usage ring below the prompt box to see usage and reset information. If your account has both session and weekly limits, resetting the shorter allowance does not reset the weekly one. Check these before starting substantial work, along with any charges for extra usage. [`Claude`'s usage guidance](https://support.claude.com/en/articles/9797557-usage-limit-best-practices) explains the current arrangements.
+Select the usage ring below the message box to check your plan usage and see when your allowance resets. If your account has both session and weekly limits, resetting the shorter allowance does not reset the weekly one. Check these before starting substantial work, along with any charges for extra usage. [`Claude`'s usage guidance](https://support.claude.com/en/articles/9797557-usage-limit-best-practices) explains the current arrangements.
 
 Your usage allowance is separate from the context window, which limits how much information the LLM can work with at once. As a conversation grows, `Claude Code` automatically summarizes earlier material to make room for continued work, a process called *compaction*. The summary can omit details, including earlier instructions. Compaction does not reset your account’s usage allowance.[^context-compaction]
 
@@ -391,7 +391,7 @@ A *project scaffold* is a starting set of folders and files suited to the intend
 :::
 <!-- /prompt:scaffold-project -->
 
-Review the proposed organization and the facts entered in the project context files. Unknown methods, collaborators, or input permissions should remain questions for you. If you already have a project layout that works for you, point the agent to your template or describe the folders you want the DSS [`scaffold`](https://iqss.github.io/dss-agent-skills/skills/scaffold.html) skill to reuse. [Chapter 9: Use skills for recurring tasks](#use-existing-skill) explains how to use it.
+Review the proposed organization and the facts entered in the project context files. Unknown methods, collaborators, or input permissions should remain questions for you. If you already have a project layout that works for you, point the agent to your template or describe the folders you want it to reuse.
 
 ## Organize an existing project {#restructure-project}
 
@@ -562,7 +562,7 @@ For example, you might ask the agent to save results at full precision and repor
 
 ## Decide which conventions apply across projects {#shared-instructions}
 
-Keep both global and project instruction files to standing guidance. The global file holds the defaults you want the agent to follow across projects. When one project needs a different rule, record it in that project's instructions file. For example, your usual writing conventions might specify American spelling, while a particular journal requires British spelling.
+Keep both global and project instruction files to standing guidance. Your main instructions file holds the defaults you want the agent to follow across projects. When one project needs a different rule, record it in that project's instructions file. For example, your usual writing conventions might specify American spelling, while a particular journal requires British spelling.
 
 Save instructions that describe a recurring way of working. “Preserve the existing software environment and explain any required package change” is more useful than “be reproducible.” A good shared instruction tells the agent what to do in a recognizable situation. It should leave study-specific choices to the project.
 
@@ -577,7 +577,7 @@ For example, your global `DESIGN.md` might specify the typefaces and colors you 
 
 ## Organize detailed guidance by subject {#specialist-conventions}
 
-Your main instructions file (`CLAUDE.md` or `AGENTS.md`) holds shared defaults and gives the agent paths to specialist files, with instructions on when to read them. Keep the global instruction file and its specialist files current by revising rules in place and updating inventories when tools or project locations change. Give each specialist file a clear purpose. The following examples cover common research needs; add the files that are useful to your work.
+Your main instructions file (`CLAUDE.md` or `AGENTS.md`) holds shared defaults and gives the agent paths to specialist files, with instructions on when to read them. Keep your main instructions file and its specialist files current by revising rules in place and updating inventories when tools or project locations change. Give each specialist file a clear purpose. The following examples cover common research needs; add the files that are useful to your work.
 
 | Global file | When to consult it | Example content |
 |:---------------------|:-------------------------|:---------------------------------------------------|
@@ -589,11 +589,11 @@ Your main instructions file (`CLAUDE.md` or `AGENTS.md`) holds shared defaults a
 | `TOOLCHAIN.md` | Choosing, using, or maintaining software tools. | Available tools, their configurations, and how they are maintained. |
 | `WORKSPACE.md` | Finding a project or shared input. | Project purposes, folder locations, and dependencies between projects. |
 
-Start with the conventions you repeatedly explain. Separate a topic when its detail makes the global instruction file hard to read. For instance, a manuscript edit needs the writing guidance but may not need several pages of statistical conventions. These filenames do not cause the agent to load their contents automatically; the main instructions (see below) must point to them.
+Start with the conventions you repeatedly explain. Separate a topic when its detail makes your main instructions file hard to read. For instance, a manuscript edit needs the writing guidance but may not need several pages of statistical conventions. These filenames do not cause the agent to load their contents automatically; the main instructions (see below) must point to them.
 
 ## Have the agent create and use global user instructions {#configure-shared-instructions}
 
-In [`Claude Code`](https://code.claude.com/docs/en/overview), global user instructions live in `~/.claude/CLAUDE.md`, outside individual project folders.[^shared-instruction-location] Here, `~` means your home folder. Ask the agent to create or update this file from the app, using the practices you describe or examples of work you have accepted.
+In [`Claude Code`](https://code.claude.com/docs/en/overview), your main instructions file is `~/.claude/CLAUDE.md`, outside individual project folders.[^shared-instruction-location] Here, `~` means your home folder. Ask the agent to create or update this file from the app, using the practices you describe or examples of work you have accepted.
 
 <!-- prompt:shared-conventions -->
 ::: {#request-shared-conventions .prompt}
@@ -702,7 +702,7 @@ Some skills [come with `Claude Code`](https://code.claude.com/docs/en/skills#bun
 
 [^skill-collections]: Other collections include [Anthropic's skills repository](https://github.com/anthropics/skills) and [OpenAI's skills catalog](https://github.com/openai/skills). Ask the agent to check whether a candidate skill supports the app and tools you use.
 
-In [`Claude Code`](https://code.claude.com/docs/en/overview), you can start an installed skill by typing its slash command (`/skill-name`). For example, after [installing the DSS agent skills library](https://iqss.github.io/dss-agent-skills/installation.html), type `/dss-agent-skills:scaffold` to start its project setup skill. The name before the colon identifies the plugin, and `scaffold` identifies the skill. You can also ask for a skill by name. For example, a request to check a figure caption can match a skill whose description names caption review; the full instructions load when the skill is used.[^skill-use]
+In [`Claude Code`](https://code.claude.com/docs/en/overview), you can start an installed skill by typing its slash command (`/skill-name`). For example, after [installing the DSS agent skills library](https://iqss.github.io/dss-agent-skills/installation.html), type `/dss-agent-skills:scaffold` to start its project setup skill. The name before the colon identifies the plugin, and `scaffold` identifies the skill. You can also name the skill in a message. For a standalone installation, type “Use the `/scaffold` skill to set up this research project.” With the DSS plugin, use `/dss-agent-skills:scaffold` in that sentence.[^skill-use]
 
 [^skill-use]: Anthropic's [skills documentation](https://code.claude.com/docs/en/skills) explains invocation, supporting files, and when skill content loads. The description helps the agent select a skill; it is not a guarantee that it will choose or follow it correctly.
 
@@ -758,17 +758,17 @@ If you want to use the skill across papers in `Claude Code`, ask the agent to cr
 
 ## Refine and reuse the skill {#refine-skills}
 
-Try the skill on a deliberately incomplete caption for a figure in the [heat-and-birthweight example](#example-project): “Estimated birthweight differences by maternal age. Bars show uncertainty.” The [project download](resources/heat-birthweight.zip) includes the figure, `contrasts.png`, and the code that draws it, `figures.R`. When were the hot days counted? What does HC3 in the figure’s subtitle tell the reader about the intervals? The agent can check the plotting code and suggest a revision.
+Try the skill on a deliberately incomplete caption for a figure in the [heat-and-birthweight example](#example-project): “Estimated birthweight differences by maternal age. Bars show uncertainty.” The [project download](resources/heat-birthweight.zip) includes the figure, `contrasts.png`, and the code that draws it, `figures.R`. When were the hot days counted? What does HC3 in the figure’s subtitle tell the reader about the intervals? Have the agent check `data/raw/data-dictionary.md` for the exposure period and the analysis code for how the intervals were calculated before suggesting a revision.
 
 ::: {.example-output}
 **Revised caption**
 
-Estimated differences in birthweight, in grams, for 10 versus 5 hot days during the third trimester in the synthetic study. Points show estimates for the full sample and at maternal ages 22, 28, and 36 years. Horizontal lines show 95% confidence intervals calculated with HC3, a correction to standard errors that accounts for unequal variability and the influence of individual observations.
+Estimated differences in birthweight, in grams, for 10 versus 5 hot days during the third trimester in the synthetic study. Points show estimates for the full sample and at maternal ages 22, 28, and 36 years. Horizontal lines show 95% confidence intervals calculated with HC3, a correction to standard errors that accounts for unequal variability and the influence of individual observations. The dashed vertical line marks zero difference in mean birthweight between 10 and 5 hot days.
 :::
 
-![](figures/reusable-skills.svg){#fig-reusable-skills .tall fig-alt="One check-figure-captions skill reviews two figures alongside their captions. The birthweight plot needs its exposure comparison, units, and confidence intervals explained. The map of Millford in 1850 already identifies its place, period, and shading, so its caption stays as written." above="8pt" below="8pt"}
+![](figures/reusable-skills.svg){#fig-reusable-skills .tall fig-alt="One check-figure-captions skill reviews two figures alongside their captions. For the birthweight plot, the data dictionary confirms third-trimester exposure and the analysis code confirms the use of HC3-adjusted standard errors for the 95% confidence intervals. The map of Millford in 1850 already identifies its place, period, and shading, so its caption stays as written." above="8pt" below="8pt"}
 
-Try the skill again on the revised caption. It should leave the wording alone. If the agent guesses what an interval means when the source is missing, ask it to revise the skill so it brings that question back to you.
+Run the skill again on the revised caption and check whether anything in the figure still needs an explanation. If the agent guesses what an interval means when the source is missing, ask it to revise the skill so it brings that question back to you.
 
 Ask the agent to keep earlier versions when it revises a skill. When a skill helps produce or check a research result, have the agent record the skill's source and version alongside that result.
 
@@ -1301,13 +1301,13 @@ Keep the specification version used for the check even if the project later chan
 
 Before the agent launches either implementation, check that the command is available and that you know how the runs will be billed. Have the agent run `claude --version` and `claude auth status` in the environment the script will use. If the command or sign-in is missing, follow [Chapter 18: Use an agent from the terminal: Claude Code](https://iqss.github.io/dss-agentic-toolkit/chapters/terminal-agents.html) in the companion toolkit. Have the agent verify that the script uses your Claude subscription sign-in and that no API key overrides it. In `Settings → Usage`, confirm that your plan includes a Claude Code allowance and that usage credits are off. For an institutional seat, check with the account owner. Pause if either check is uncertain.
 
-Ask the agent in your current session to prepare separate folders and launch two separate *headless*[^independent-headless] `Claude Code` sessions: agent runs that follow supplied instructions without an interactive conversation. Each receives the same specification, data dictionary, and approved inputs and builds its implementation without inheriting the current conversation or seeing the other's code or results. The coordinating agent can arrange these runs sequentially or simultaneously.
+Ask the agent in your current session to prepare separate folders and launch two `Claude Code` sessions in *non-interactive mode (formerly called headless mode)*.[^independent-headless] In this mode, `claude -p` runs the supplied prompt and exits. Each receives the same specification, data dictionary, and approved inputs and builds its implementation without inheriting the current conversation or seeing the other's code or results. The coordinating agent can arrange these runs sequentially or simultaneously.
 
-[^independent-headless]: [Chapter 15: Divide work between agents: shared projects and git worktrees](https://iqss.github.io/dss-agentic-toolkit/chapters/parallel-work.html#agent-execution-terms) in the companion guide *Extending Your Agent's Toolkit* compares subagents, headless sessions, and background execution. [Chapter 16: Run agents from saved prompts](https://iqss.github.io/dss-agentic-toolkit/chapters/headless-agents.html#control-what-each-run-receives) explains how to choose the tools and file access each session needs to write and run its own implementation.
+[^independent-headless]: [Chapter 15: Divide work between agents: shared projects and git worktrees](https://iqss.github.io/dss-agentic-toolkit/chapters/parallel-work.html#agent-execution-terms) in the companion guide *Extending Your Agent's Toolkit* compares subagents, sessions in non-interactive mode, and background execution. [Chapter 16: Run agents from saved prompts](https://iqss.github.io/dss-agentic-toolkit/chapters/headless-agents.html#control-what-each-run-receives) explains how to choose the tools and file access each session needs to write and run its own implementation.
 
-You can also open fresh interactive sessions yourself. [Chapter 16: Use LLM outputs as research data](#headless-agents) explains headless runs and how to control their inputs. Separate sessions and folders alone do not prevent access to shared files; configure any required access restrictions as described in [Chapter 4: Control what the agent can do](#agent-access).
+You can also open fresh interactive sessions yourself. [Chapter 16: Use LLM outputs as research data](#headless-agents) explains runs in non-interactive mode and how to control their inputs. Separate sessions and folders alone do not prevent access to shared files; configure any required access restrictions as described in [Chapter 4: Control what the agent can do](#agent-access).
 
-![](figures/independent-implementations.svg){#fig-independent-implementations .tall fig-alt="The same data, dictionary, and specification feed separate headless sessions A and B, illustrated with R and Python. Each builds independently from those inputs. Session C compares the saved outputs and reports agreement; if results disagree, its agent determines the cause."}
+![](figures/independent-implementations.svg){#fig-independent-implementations .tall fig-alt="The same data, dictionary, and specification feed separate sessions A and B in non-interactive mode, illustrated with R and Python. Each builds independently from those inputs. Session C compares the saved outputs and reports agreement; if results disagree, its agent determines the cause."}
 
 If the project already has the analysis code developed in [Chapter 13: Build a modular analysis workflow](#research-workflows), keep it and have the coordinating agent launch just the independent second build. It should work from the specification and inputs only. Translating or revising the first implementation can carry its mistakes into the second.
 
@@ -1325,7 +1325,7 @@ For restricted inputs, develop code with permitted synthetic data and run each i
 
 ## Have an agent compare and investigate the outputs {#investigate-the-earliest-disagreement}
 
-Once both implementations are complete, have the coordinating agent launch another separate headless session to compare them. This session can read both sets of code and results. It should work from the input files through to the reported estimates, because a difference early in the analysis can explain several later ones. If the samples differ, for example, resolve that before investigating why the estimates differ.
+Once both implementations are complete, have the coordinating agent launch another separate session in non-interactive mode to compare them. This session can read both sets of code and results. It should work from the input files through to the reported estimates, because a difference early in the analysis can explain several later ones. If the samples differ, for example, resolve that before investigating why the estimates differ.
 
 | What to compare, in order | What a disagreement may reveal |
 |:-------------------------------|:----------------------------------------------------|
@@ -1487,27 +1487,27 @@ Agreement with one finding does not establish that simulated participants repres
 
 Once the labeling procedure is ready, ask the agent to apply it to the full collection using the saved code. It should first run a few cases through every stage to check that requests, returned labels, and failures are recorded correctly. This *smoke test* checks execution; the held-out evaluation establishes measurement performance. Separate the collection of LLM responses from their analysis so a revised figure does not require labeling the interviews again.
 
-A *headless agent*[^measurement-headless] follows supplied instructions without an interactive conversation. The agent in the app can prepare a file containing the prompt and input locations, then launch fresh headless sessions from a script. This extends the approach used for independent implementations in [Chapter 15: Check the agent with independent implementations](#checking-analysis). Have the agent check the completed trial for any reported overage before continuing.
+An *agent in non-interactive mode*[^measurement-headless] follows supplied instructions without an interactive conversation. The agent in the app can prepare a file containing the prompt and input locations, then launch fresh sessions in non-interactive mode from a script. This extends the approach used for independent implementations in [Chapter 15: Check the agent with independent implementations](#checking-analysis). Have the agent check the completed trial for any reported overage before continuing.
 
 [^measurement-headless]: For an example of supplying one text directly to each fresh session, see [Chapter 16: Run agents from saved prompts](https://iqss.github.io/dss-agentic-toolkit/chapters/headless-agents.html#control-what-each-run-receives) in the companion guide *Extending Your Agent's Toolkit*.
 
 ### Keep each run's context separate {#control-what-each-reviewer-or-judge-receives}
 
-Processing every case in one long conversation lets earlier cases influence later responses. Ask the agent to start a fresh headless session for each case, supply the same fixed instructions and its assigned input, and save its response separately. For interview labeling, each session receives the rubric and its assigned excerpt. The agent can repeat these calls unattended without carrying conversation history from one case to the next.
+Processing every case in one long conversation lets earlier cases influence later responses. Ask the agent to start a fresh session in non-interactive mode for each case, supply the same fixed instructions and its assigned input, and save its response separately. For interview labeling, each session receives the rubric and its assigned excerpt. The agent can repeat these calls unattended without carrying conversation history from one case to the next.
 
-![](figures/controlled-review-runs.svg){#fig-controlled-review-runs .tall fig-alt="The same prompt and rubric feed three separate headless sessions, each with its own input file, agent, and saved response. No conversation history passes between sessions. File and tool access must be configured separately."}
+![](figures/controlled-review-runs.svg){#fig-controlled-review-runs .tall fig-alt="The same prompt and rubric feed three separate sessions in non-interactive mode, each with its own input file, agent, and saved response. No conversation history passes between sessions. File and tool access must be configured separately."}
 
-A fresh headless run can still load global user instructions, memory, files, plugins, or connected services. Ask the agent to check which of these each run can access and configure it to match the research protocol. It should identify any files or services whose access it could not verify. Fresh conversations alone establish neither access isolation nor statistical independence between the resulting outputs.[^headless-controls]
+A fresh run in non-interactive mode can still load global user instructions, memory, files, plugins, or connected services. Ask the agent to check which of these each run can access and configure it to match the research protocol. It should identify any files or services whose access it could not verify. Fresh conversations alone establish neither access isolation nor statistical independence between the resulting outputs.[^headless-controls]
 
 <!-- prompt:controlled-llm-runs -->
 ::: {#request-controlled-llm-runs .prompt}
-> Prepare one fresh headless session per case, using the supplied research protocol and fixed instructions. Use `claude -p` with my usual Claude subscription. Before running any cases, check that the command uses my subscription sign-in and that no API key overrides it. Ask me to confirm that the plan includes an allowance and that usage credits are off. Stop if either check is uncertain or the allowance runs out. Check the first trial cases for any reported overage. Give each session its assigned input without conversation history from other cases. Configure and check which files, tools, and services it can access; report any access you cannot verify. Run a few cases through requesting and saving responses before launching the full collection. Save each case's inputs, raw response, failures, retries, LLM identifiers, and settings. Keep response collection separate from analysis so the saved outputs can be analyzed again without new LLM calls.
+> Prepare one fresh session in non-interactive mode per case, using the supplied research protocol and fixed instructions. Use `claude -p` with my usual Claude subscription. Before running any cases, check that the command uses my subscription sign-in and that no API key overrides it. Ask me to confirm that the plan includes an allowance and that usage credits are off. Stop if either check is uncertain or the allowance runs out. Check the first trial cases for any reported overage. Give each session its assigned input without conversation history from other cases. Configure and check which files, tools, and services it can access; report any access you cannot verify. Run a few cases through requesting and saving responses before launching the full collection. Save each case's inputs, raw response, failures, retries, LLM identifiers, and settings. Keep response collection separate from analysis so the saved outputs can be analyzed again without new LLM calls.
 :::
 <!-- /prompt:controlled-llm-runs -->
 
 A job queue can schedule these runs. It controls when they start; the session configuration determines what information and tools they can access.
 
-[^headless-controls]: Anthropic's [programmatic `Claude Code` documentation](https://code.claude.com/docs/en/headless) explains noninteractive calls and their configuration, including which ordinary instructions and tools they can inherit.
+[^headless-controls]: Anthropic's [programmatic `Claude Code` documentation](https://code.claude.com/docs/en/headless) explains calls in non-interactive mode and their configuration, including which ordinary instructions and tools they can inherit.
 
 ## Save the outputs and reproduce the analysis {#preserve-responses-and-examine-sensitivity}
 
@@ -1765,15 +1765,15 @@ First decide which files the agent may read. If any are restricted, prepare a te
 
 If the reproduction check will launch a scripted Claude session, check the account before the run. Have the agent run `claude --version` and `claude auth status` in the environment the script will use. If the command or sign-in is missing, follow [Chapter 18: Use an agent from the terminal: Claude Code](https://iqss.github.io/dss-agentic-toolkit/chapters/terminal-agents.html) in the companion toolkit. Have the agent verify that the script uses your Claude subscription sign-in and that no API key overrides it. In `Settings → Usage`, confirm that your plan includes a Claude Code allowance and that usage credits are off. For an institutional seat, check with the account owner. Pause if either check is uncertain.
 
-Have the agent start a fresh headless session[^handoff-headless] with access to the test directory and no access to the working project or earlier conversation. In a separate software environment, have the new session restore the recorded software versions and follow the supplied `README.md`. Ask it to report missing files, dependencies, or instructions and record which steps it could not test with the files you supplied.
+Have the agent start a fresh session in non-interactive mode[^handoff-headless] with access to the test directory and no access to the working project or earlier conversation. In a separate software environment, have the new session restore the recorded software versions and follow the supplied `README.md`. Ask it to report missing files, dependencies, or instructions and record which steps it could not test with the files you supplied.
 
 [^handoff-headless]: For guidance on choosing the tools and file access a session needs to run the archived code, see [Chapter 16: Run agents from saved prompts](https://iqss.github.io/dss-agentic-toolkit/chapters/headless-agents.html#control-what-each-run-receives) in the companion guide *Extending Your Agent's Toolkit*.
 
-A headless session alone does not isolate files or software: the agent must configure the access restrictions and separate environment. A container can help; [Chapter 10: Run work in a separate environment: containers](https://iqss.github.io/dss-agentic-toolkit/chapters/containers.html) in the companion toolkit explains how. After correcting an omission in `archive/`, use the same permissions to prepare a fresh test copy and have the agent repeat the affected steps.
+A session in non-interactive mode alone does not isolate files or software: the agent must configure the access restrictions and separate environment. A container can help; [Chapter 10: Run work in a separate environment: containers](https://iqss.github.io/dss-agentic-toolkit/chapters/containers.html) in the companion toolkit explains how. After correcting an omission in `archive/`, use the same permissions to prepare a fresh test copy and have the agent repeat the affected steps.
 
 <!-- prompt:reproduce-project -->
 ::: {#request-reproduce-project .prompt}
-> Before opening, copying, or extracting the archive, ask me whether you may read every file. If any file is restricted, wait for me to prepare a temporary directory outside the working project with only the permitted files. Use only the directory I give you. If I confirm you may read the entire archive, copy `archive/` to a temporary test directory outside the working project or extract the exact zip proposed for sharing there. Set up a separate software environment and a fresh headless agent session whose access to project files is limited to the test directory. Have that agent follow the supplied `README` using only the supplied files, listed inputs, and documented commands. Restore the recorded software versions without upgrading them. Compare rebuilt outputs with the supplied results using the agreed tolerances. Report missing files or instructions rather than filling gaps from the working project. Record failures and identify any steps you could not test with the files provided. Keep the analysis and comparison criteria fixed.
+> Before opening, copying, or extracting the archive, ask me whether you may read every file. If any file is restricted, wait for me to prepare a temporary directory outside the working project with only the permitted files. Use only the directory I give you. If I confirm you may read the entire archive, copy `archive/` to a temporary test directory outside the working project or extract the exact zip proposed for sharing there. Set up a separate software environment and a fresh session in non-interactive mode whose access to project files is limited to the test directory. Have that agent follow the supplied `README` using only the supplied files, listed inputs, and documented commands. Restore the recorded software versions without upgrading them. Compare rebuilt outputs with the supplied results using the agreed tolerances. Report missing files or instructions rather than filling gaps from the working project. Save a short reproduction report listing the steps you ran, the inputs and software you used, which checks passed or failed, and any steps you could not test with the files provided. Keep the analysis and comparison criteria fixed.
 :::
 <!-- /prompt:reproduce-project -->
 
@@ -1825,7 +1825,7 @@ Research paper projects can benefit from all five project context files below. O
 | Version control | | |
 | [Git exclusions](#starter-gitignore) | Files excluded from version control, in the project's `.gitignore`. | [Template](resources/starter-files/gitignore.txt){download=".gitignore"} |
 
-The tilde (`~`) means your home folder. The project `CLAUDE.md` belongs in the project's main folder; global user instructions belong in `~/.claude/CLAUDE.md`. Ask the agent to check whether these files already exist. If they do, have it use them as the starting point and adapt the templates to your needs, preserving your existing instructions. Access controls are configured separately, as explained in [Chapter 4: Control what the agent can do](#enforce-those-limits).
+The tilde (`~`) means your home folder. The project `CLAUDE.md` belongs in the project's main folder; your main instructions file for work across projects is `~/.claude/CLAUDE.md`. Ask the agent to check whether these files already exist. If they do, have it use them as the starting point and adapt the templates to your needs, preserving your existing instructions. Access controls are configured separately, as explained in [Chapter 4: Control what the agent can do](#enforce-those-limits).
 
 These instruction templates also work with other agents. [`Codex`](https://developers.openai.com/codex/), for example, uses `AGENTS.md` instead of `CLAUDE.md`. Ask your agent to adapt the template and save it with the filename and location it expects. The filename depends on the agent software, including when it uses a locally running LLM.
 
@@ -2239,7 +2239,7 @@ report it; do not create a replacement or invent its instructions.
 
 If the project uses [`Git`](https://git-scm.com/), have the agent adapt these exclusions in its `.gitignore` file. Keep data files out of Git until you decide which ones the project can share. If the analysis needs a public or synthetic input, have the agent add an exception for that file and check which files Git will include before committing. An ignore rule does not restrict agent access or remove files already tracked.
 
-Before sharing a project, check whether its saved results contain individual records. In this guide’s synthetic heat-and-birthweight study, the saved statistical model contains the birthweight and smoking status for each of the 1,200 births. In the interview-labeling example in [Chapter 16](#evaluate-llm-labeling), a saved LLM response can contain the participant’s own words. Git can include either file even when it ignores the original data folder. If your study’s data-use agreement requires interview records to stay on a university research computer, for example, review the responses there. Before a deposit, let the agent open saved fits and responses only if it’s allowed to read the study’s records. Otherwise have it list them by name, inspect them yourself, and tell it which may be included. You might share a table showing how often the labels agreed and the code used to produce it, while keeping the quoted responses on that computer. For setup, see [Chapter 4: Recover earlier work: git and gh](https://iqss.github.io/dss-agentic-toolkit/chapters/version-control.html) in the companion guide *Extending Your Agent's Toolkit*.
+Before sharing a project, check whether its saved results contain individual records. In this guide’s synthetic heat-and-birthweight study, the saved statistical model contains the birthweight and smoking status for each of the 1,200 births. In the interview-labeling example in [Chapter 16](#evaluate-llm-labeling), a saved LLM response can contain the participant’s own words. Git can include either file even when it ignores the original data folder. If your study’s data-use agreement requires interview records to stay on a university research computer, for example, review the responses there. Before a deposit, let the agent open saved fits and responses only if it’s allowed to read the study’s records. Otherwise have it list them by name, inspect them yourself, and tell it which may be included. You might share a table showing how often the labels agreed and the code used to produce it, while keeping the quoted responses on that computer. To set up Git for a project, see [Chapter 4: Recover earlier work: git and gh](https://iqss.github.io/dss-agentic-toolkit/chapters/version-control.html) in the companion guide *Extending Your Agent's Toolkit*.
 
 [Download .gitignore](resources/starter-files/gitignore.txt){.download-button download=".gitignore"}
 
@@ -2293,7 +2293,7 @@ This prompt bank brings together the same example prompts used throughout the gu
 
 **Build and check the analysis:** [Build a modular analysis workflow](#bank-modular-workflow) · [Test the workflow before running the full batch](#bank-smoke-test-workflow) · [Investigate an unexpected result](#bank-investigate-result) · [Run the approved simulation](#bank-simulation-plan) · [Implement the analysis independently](#bank-independent-implementation) · [Compare completed implementations](#bank-compare-implementations)
 
-**Use LLMs in the research:** [Develop an LLM labeling method](#bank-develop-labeling) · [Evaluate LLM labels on a held-out test set](#bank-evaluate-labeling) · [Assess sensitivity to prompts and LLMs](#bank-llm-sensitivity) · [Run research tasks in fresh headless sessions](#bank-controlled-llm-runs)
+**Use LLMs in the research:** [Develop an LLM labeling method](#bank-develop-labeling) · [Evaluate LLM labels on a held-out test set](#bank-evaluate-labeling) · [Assess sensitivity to prompts and LLMs](#bank-llm-sensitivity) · [Run research tasks in non-interactive mode](#bank-controlled-llm-runs)
 
 **Write and revise:** [Trace numbers into the manuscript](#bank-trace-manuscript) · [Draft and assess a manuscript section](#bank-draft-from-results) · [Draft a response from your decisions](#bank-reviewer-response)
 
@@ -2533,7 +2533,7 @@ Explanation and checks: [Chapter 14: Test the analysis against known truth](#req
 
 Point the agent to: the fixed specification, data dictionary, approved input files, and assigned language.
 
-Ask the current agent to prepare two fresh headless sessions, each receiving the prompt below without access to the other implementation or its results. Share original data when checking processing; an already verified dataset can be shared for a narrower analysis check.
+Ask the current agent to prepare two fresh sessions in non-interactive mode, each receiving the prompt below without access to the other implementation or its results. Share original data when checking processing; an already verified dataset can be shared for a narrower analysis check.
 
 Explanation and checks: [Chapter 15: Check the agent with independent implementations](#request-independent-implementation).
 
@@ -2548,7 +2548,7 @@ Explanation and checks: [Chapter 15: Check the agent with independent implementa
 
 Point the agent to: both completed implementations, their outputs, and the common specification.
 
-Ask the current agent to launch a separate fresh headless session for this comparison and give it the prompt below.
+Ask the current agent to launch a separate fresh session in non-interactive mode for this comparison and give it the prompt below.
 
 Explanation and checks: [Chapter 15: Check the agent with independent implementations](#request-compare-implementations).
 
@@ -2600,14 +2600,14 @@ Explanation and checks: [Chapter 16: Use LLM outputs as research data](#request-
 :::
 
 ::: {.keep-together}
-### Run research tasks in fresh headless sessions {#bank-controlled-llm-runs .unlisted}
+### Run research tasks in non-interactive mode {#bank-controlled-llm-runs .unlisted}
 
 Point the agent to: the research protocol, fixed instructions, assigned input for each case, and permitted files, tools, and services.
 
 Explanation and checks: [Chapter 16: Use LLM outputs as research data](#request-controlled-llm-runs).
 
 ::: {.prompt}
-> Prepare one fresh headless session per case, using the supplied research protocol and fixed instructions. Use `claude -p` with my usual Claude subscription. Before running any cases, check that the command uses my subscription sign-in and that no API key overrides it. Ask me to confirm that the plan includes an allowance and that usage credits are off. Stop if either check is uncertain or the allowance runs out. Check the first trial cases for any reported overage. Give each session its assigned input without conversation history from other cases. Configure and check which files, tools, and services it can access; report any access you cannot verify. Run a few cases through requesting and saving responses before launching the full collection. Save each case's inputs, raw response, failures, retries, LLM identifiers, and settings. Keep response collection separate from analysis so the saved outputs can be analyzed again without new LLM calls.
+> Prepare one fresh session in non-interactive mode per case, using the supplied research protocol and fixed instructions. Use `claude -p` with my usual Claude subscription. Before running any cases, check that the command uses my subscription sign-in and that no API key overrides it. Ask me to confirm that the plan includes an allowance and that usage credits are off. Stop if either check is uncertain or the allowance runs out. Check the first trial cases for any reported overage. Give each session its assigned input without conversation history from other cases. Configure and check which files, tools, and services it can access; report any access you cannot verify. Run a few cases through requesting and saving responses before launching the full collection. Save each case's inputs, raw response, failures, retries, LLM identifiers, and settings. Keep response collection separate from analysis so the saved outputs can be analyzed again without new LLM calls.
 :::
 
 :::
@@ -2663,7 +2663,7 @@ Point the agent to: the test directory you prepared if any files are restricted,
 Explanation and checks: [Chapter 19: Reproduce and hand off the research](#request-reproduce-project).
 
 ::: {.prompt}
-> Before opening, copying, or extracting the archive, ask me whether you may read every file. If any file is restricted, wait for me to prepare a temporary directory outside the working project with only the permitted files. Use only the directory I give you. If I confirm you may read the entire archive, copy `archive/` to a temporary test directory outside the working project or extract the exact zip proposed for sharing there. Set up a separate software environment and a fresh headless agent session whose access to project files is limited to the test directory. Have that agent follow the supplied `README` using only the supplied files, listed inputs, and documented commands. Restore the recorded software versions without upgrading them. Compare rebuilt outputs with the supplied results using the agreed tolerances. Report missing files or instructions rather than filling gaps from the working project. Record failures and identify any steps you could not test with the files provided. Keep the analysis and comparison criteria fixed.
+> Before opening, copying, or extracting the archive, ask me whether you may read every file. If any file is restricted, wait for me to prepare a temporary directory outside the working project with only the permitted files. Use only the directory I give you. If I confirm you may read the entire archive, copy `archive/` to a temporary test directory outside the working project or extract the exact zip proposed for sharing there. Set up a separate software environment and a fresh session in non-interactive mode whose access to project files is limited to the test directory. Have that agent follow the supplied `README` using only the supplied files, listed inputs, and documented commands. Restore the recorded software versions without upgrading them. Compare rebuilt outputs with the supplied results using the agreed tolerances. Report missing files or instructions rather than filling gaps from the working project. Save a short reproduction report listing the steps you ran, the inputs and software you used, which checks passed or failed, and any steps you could not test with the files provided. Keep the analysis and comparison criteria fixed.
 :::
 
 :::
@@ -2690,7 +2690,7 @@ This appendix helps you resolve problems that arise when working with an agent, 
 
 | What you notice | What to ask the agent to do | Explanation |
 |:-------------------------|:----------------------------------------------------------|:-------------------|
-| An answer has no supporting evidence | Find the cited passage or saved result, correct unsupported claims, and identify anything still unresolved. | [Source support](#literature-synthesis) |
+| An answer has no supporting evidence | Find the cited passage or saved result, correct unsupported claims, and identify anything still unresolved. | [Check literature sources](#literature-synthesis) or [trace a manuscript claim](#trace-manuscript) |
 | The agent forgets earlier decisions | Reread the project context files and identify missing or outdated information. Update them from documented decisions, then use them to prepare a fresh session if needed. | [Maintaining context](#maintain-project-context) |
 | Instructions conflict with the project's current requirements | Identify the conflict and establish which instruction should apply before proposing corrections to the relevant `CLAUDE.md` or specialist file. Ask you to resolve any uncertainty, then apply the agreed correction and check the affected work. | [Maintaining global user instructions](#maintain-shared-conventions) |
 | The agent edits more than you asked it to | Stop editing and show which changes went beyond your request. Ask which changes to undo, then reverse only those you select. Preserve the work you and your collaborators have already done. | [Recovering earlier work](#project-recovery) |
@@ -2728,7 +2728,7 @@ After a repair, have the agent record what went wrong, what it changed, and how 
 
 This glossary explains the technical terms used throughout the guide, including agent software, research workflows, and LLM training and evaluation. Each entry gives a short definition and links to the section where the term is explained or illustrated. Use the alphabetical links below to find a term.
 
-[A](#glossary-a) · [B](#glossary-b) · [C](#glossary-c) · [D](#glossary-d) · [E](#glossary-e) · [F](#glossary-f) · [G](#glossary-g) · [H](#glossary-h) · [I](#glossary-i) · [J](#glossary-j) · [L](#glossary-l) · [M](#glossary-m) · [O](#glossary-o) · [P](#glossary-p) · [Q](#glossary-q) · [R](#glossary-r) · [S](#glossary-s) · [T](#glossary-t) · [U](#glossary-u) · [V](#glossary-v) · [W](#glossary-w)
+[A](#glossary-a) · [B](#glossary-b) · [C](#glossary-c) · [D](#glossary-d) · [E](#glossary-e) · [F](#glossary-f) · [G](#glossary-g) · [H](#glossary-h) · [I](#glossary-i) · [J](#glossary-j) · [L](#glossary-l) · [M](#glossary-m) · [N](#glossary-n) · [O](#glossary-o) · [P](#glossary-p) · [Q](#glossary-q) · [R](#glossary-r) · [S](#glossary-s) · [T](#glossary-t) · [U](#glossary-u) · [V](#glossary-v) · [W](#glossary-w)
 
 ## A {#glossary-a .unnumbered .unlisted}
 
@@ -2870,10 +2870,6 @@ This glossary explains the technical terms used throughout the guide, including 
 *Harness.* The software around the LLM that supplies context, handles permissions, runs permitted tools, and returns their results. [Agent components](#how-can-an-llm-act-on-a-research-project).
 :::
 
-::: {#term-headless-agent}
-*Headless agent.* An agent run with supplied instructions and inputs, without an interactive conversation. It can process cases unattended. Separate sessions do not by themselves restrict which files or tools are available. [Fresh headless sessions](#headless-agents).
-:::
-
 ::: {#term-held-out-data}
 *Held-out data.* Material excluded from a specified stage of fitting or choosing a method. In this guide, the test set is held out from all development and training decisions until final evaluation. [Separating development and testing](#evaluate-llm-labeling).
 :::
@@ -2948,6 +2944,12 @@ This glossary explains the technical terms used throughout the guide, including 
 
 ::: {#term-multimodal-llm}
 *Multimodal LLM.* An LLM that can process more than one kind of input, such as text and images. The supported kinds depend on the particular LLM. [Research inputs](#define-the-output-and-its-research-meaning).
+:::
+
+## N {#glossary-n .unnumbered .unlisted}
+
+::: {#term-headless-agent}
+*Non-interactive mode.* An agent run with supplied instructions and inputs, without an interactive conversation. It can process cases unattended. Separate sessions do not by themselves restrict which files or tools are available. [Fresh sessions in non-interactive mode](#headless-agents).
 :::
 
 ## O {#glossary-o .unnumbered .unlisted}

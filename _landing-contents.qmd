@@ -11,14 +11,14 @@
 <li><a href="chapters/agent-access.html">4. Control what the agent can do</a></li>
 <li><a href="chapters/directing-work.html">5. Choose settings for the task</a></li>
 </ul></section>
-<section><h2>Part II — Direct The Work</h2>
+<section><h2>Part II — Direct the work</h2>
 <ul>
 <li><a href="chapters/project-organization.html">6. Organize your research projects</a></li>
 <li><a href="chapters/project-context.html">7. Give the agent context for your project</a></li>
 <li><a href="chapters/shared-conventions.html">8. Apply your conventions across projects</a></li>
 <li><a href="chapters/reusable-procedures.html">9. Use skills for recurring tasks</a></li>
 </ul></section>
-<section><h2>Part III — Do The Research</h2>
+<section><h2>Part III — Do the research</h2>
 <ul>
 <li><a href="chapters/example-project.html">10. The example research project</a></li>
 <li><a href="chapters/literature.html">11. Find and assess research literature</a></li>

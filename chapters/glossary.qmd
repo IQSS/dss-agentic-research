@@ -8,7 +8,7 @@ title: "Appendix D. Glossary"
 
 This glossary explains the technical terms used throughout the guide, including agent software, research workflows, and LLM training and evaluation. Each entry gives a short definition and links to the section where the term is explained or illustrated. Use the alphabetical links below to find a term.
 
-[A](#glossary-a) · [B](#glossary-b) · [C](#glossary-c) · [D](#glossary-d) · [E](#glossary-e) · [F](#glossary-f) · [G](#glossary-g) · [H](#glossary-h) · [I](#glossary-i) · [J](#glossary-j) · [L](#glossary-l) · [M](#glossary-m) · [O](#glossary-o) · [P](#glossary-p) · [Q](#glossary-q) · [R](#glossary-r) · [S](#glossary-s) · [T](#glossary-t) · [U](#glossary-u) · [V](#glossary-v) · [W](#glossary-w)
+[A](#glossary-a) · [B](#glossary-b) · [C](#glossary-c) · [D](#glossary-d) · [E](#glossary-e) · [F](#glossary-f) · [G](#glossary-g) · [H](#glossary-h) · [I](#glossary-i) · [J](#glossary-j) · [L](#glossary-l) · [M](#glossary-m) · [N](#glossary-n) · [O](#glossary-o) · [P](#glossary-p) · [Q](#glossary-q) · [R](#glossary-r) · [S](#glossary-s) · [T](#glossary-t) · [U](#glossary-u) · [V](#glossary-v) · [W](#glossary-w)
 
 ## A {#glossary-a .unnumbered .unlisted}
 
@@ -150,10 +150,6 @@ This glossary explains the technical terms used throughout the guide, including 
 *Harness.* The software around the LLM that supplies context, handles permissions, runs permitted tools, and returns their results. [Agent components](#how-can-an-llm-act-on-a-research-project).
 :::
 
-::: {#term-headless-agent}
-*Headless agent.* An agent run with supplied instructions and inputs, without an interactive conversation. It can process cases unattended. Separate sessions do not by themselves restrict which files or tools are available. [Fresh headless sessions](#headless-agents).
-:::
-
 ::: {#term-held-out-data}
 *Held-out data.* Material excluded from a specified stage of fitting or choosing a method. In this guide, the test set is held out from all development and training decisions until final evaluation. [Separating development and testing](#evaluate-llm-labeling).
 :::
@@ -228,6 +224,12 @@ This glossary explains the technical terms used throughout the guide, including 
 
 ::: {#term-multimodal-llm}
 *Multimodal LLM.* An LLM that can process more than one kind of input, such as text and images. The supported kinds depend on the particular LLM. [Research inputs](#define-the-output-and-its-research-meaning).
+:::
+
+## N {#glossary-n .unnumbered .unlisted}
+
+::: {#term-headless-agent}
+*Non-interactive mode.* An agent run with supplied instructions and inputs, without an interactive conversation. It can process cases unattended. Separate sessions do not by themselves restrict which files or tools are available. [Fresh sessions in non-interactive mode](#headless-agents).
 :::
 
 ## O {#glossary-o .unnumbered .unlisted}
