@@ -75,7 +75,7 @@
       "chapter": 11,
       "title": "Search and verify the literature",
       "group": "evidence",
-      "inputs": "the approved search protocol linked from the project context file `SPECIFICATION.md`."
+      "inputs": "the approved search and screening protocol linked from the project context file `SPECIFICATION.md`."
     },
     {
       "id": "literature-synthesis",
