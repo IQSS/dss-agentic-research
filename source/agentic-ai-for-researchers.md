@@ -116,6 +116,10 @@ In the `Code` tab, open the environment menu beside the project folder and make 
 
 Even with `This computer` selected, the LLM runs on Anthropic’s servers. When the agent supplies project content to the LLM, it sends that information to Anthropic. [Chapter 3: Know where your data goes](#research-limits) explains what this means for your research data.
 
+*Projects* is an option in the Claude app’s Code tab sidebar. It lets you give Claude Code several related tasks in one conversation. Claude can start a separate session, called a *thread*, for each task. The Overview panel beside the conversation shows which threads are running, which need your input, and which have finished. *Projects* can be useful when you want a task to keep running in the cloud after you close your laptop or turn off your computer.[^first-session-projects]
+
+[^first-session-projects]: Anthropic, [“Let Claude coordinate ongoing work with Projects”](https://code.claude.com/docs/en/claude-projects).
+
 The illustration below shows the `Code` tab. [Hover over a numbered control to read its explanation. On a touchscreen, tap the number; with a keyboard, use the Tab key. You can enlarge the illustration or read all the explanations below it.]{.web-only}
 
 ![](figures/claude-code-app.svg){.interactive-app .tall fig-alt="The Code tab in Claude’s desktop app, with numbered controls for the Code view, Sessions, the project folder, execution environment, task, model, effort, permissions, usage, account, and settings." above="8pt" below="8pt"}
@@ -172,7 +176,7 @@ If the LLM must analyze the material, such as coding confidential interviews, it
 
 For protected data, keep a *chain of custody*: a record of where the material goes, who or what can access it, and where copies remain. Include sensitive content in conversations, tool results, outputs, logs, and backups. Before sharing protected data with a service, establish where it will store the data, how long it will keep them, and how deletion can be arranged if your project requires it. Consult your institution’s guidance or ask the service administrator for these details.
 
-A local `Claude Code` session can leave a [transcript](https://code.claude.com/docs/en/claude-directory#application-data) on your computer for months. If you paste a protected record into the conversation or a tool displays one, the transcript may contain a copy. The agent may also save details in notes for future sessions. Ask the agent to locate the project’s transcripts and notes (under `~/.claude/projects/` on a Mac) and show you how to review them.
+When you use `Claude Code` in the desktop app, it saves a transcript of your local session on your computer. By default, that transcript can [remain there indefinitely](https://code.claude.com/docs/en/data-usage#data-retention). If you paste a protected record into the conversation or a tool displays one, the transcript may contain a copy. The agent may also save details in notes for future sessions. Ask the agent to locate the project’s transcripts and notes (under `~/.claude/projects/` on a Mac) and show you how to review them.
 
 ![](figures/chain-of-custody.svg){#fig-chain-of-custody .tall fig-alt="A chain links original data and permitted use, approved processing, copies that remain, and retention or deletion. Record each location, responsible person or service, and permitted access. Copies include conversations, outputs and logs, and backups; each needs a retention and removal record."}
 
@@ -1360,11 +1364,11 @@ Estimates and intervals are in grams. The intervals below are rounded to one dec
 | Age 28 | -31.978065 | -31.978065 | -74.9 to 10.9 |
 | Age 36 | -28.848003 | -28.848003 | -90.7 to 33.0 |
 
-Across the contrasts, standard errors, and interval endpoints, the largest absolute difference was 3e-12, below the prespecified tolerance of 0.000001. The comparison also checks coefficients, their covariance matrix, and fitted values at full precision. The project download preserves the original specification in `docs/notes/independent-implementation-specification.md`; the current root specification links to it.
+Across the contrasts, standard errors, and interval endpoints, the largest absolute difference was 3e-12, below the prespecified tolerance of 0.000001. The comparison also checks coefficients, their covariance matrix, and fitted values at full precision. The project download includes the shared specification and both sets of estimates.
 
 </details>
 
-Other checks revealed problems that the final numerical agreement does not show. During implementation checking, the `Python` package used to calculate contrasts returned *t*-based confidence intervals by default. Because the specification required intervals based on the normal distribution, the agent calculated those intervals separately from the estimates and standard errors. A separate audit of the `R` input checks found that they accepted ages outside the specified range. Boundary tests exposed that mistake even though the supplied records all passed. The current specification also requires whole hot days in the third trimester; its input checks accept zero and reject 5.5 days. The archived comparison used the specification supplied to both implementers.
+Other checks revealed problems that the final numerical agreement does not show. During implementation checking, the `Python` package used to calculate contrasts returned *t*-based confidence intervals by default. Because the specification required intervals based on the normal distribution, the agent calculated those intervals separately from the estimates and standard errors. A separate audit of the `R` input checks found that they accepted ages outside the specified range. Boundary tests exposed that mistake even though the supplied records all passed. The study counts whole hot days in the third trimester. Both implementations accept zero and 20 days and reject 5.5 days.
 <!-- /example:independent-results -->
 
 ## Keep the comparison with the project
@@ -1389,6 +1393,8 @@ This chapter uses a running example: a research team wants to estimate the propo
 ## Define what the LLM should produce {#define-the-output-and-its-research-meaning}
 
 Ask the agent to draft a *rubric*: instructions defining the categories, exclusions, and treatment of ambiguous cases. Have two researchers familiar with the subject apply the rubric independently to the same excerpts before either sees the LLM’s labels. Record how often the researchers agree before they discuss their labels. For each disagreement, have them revisit the excerpt together and use the rubric to decide which label fits. Record their reason, or mark the excerpt as unresolved if they cannot agree. These human judgments provide a reference against which to evaluate the LLM. Sometimes called a *gold standard*, the reference also needs scrutiny when people disagree about what a passage means.
+
+Before giving the agent any real examples or running a labeling script, confirm that your study permits sending interview excerpts to Claude through the account you plan to use. [Chapter 3](#check-what-your-project-permits) explains how to check those terms. If the interviews must stay on your computer, follow the [local labeling workflow in Chapter 17](#local-models).
 
 If you use a script to call Claude, check its setup before the first development or test excerpt. Have the agent run `claude --version` and `claude auth status` in the environment the script will use. If the command or sign-in is missing, follow [Chapter 18: Use an agent from the terminal: Claude Code](https://iqss.github.io/dss-agentic-toolkit/chapters/terminal-agents.html) in the companion toolkit. Have the agent verify that the script uses your Claude subscription sign-in and that no API key overrides it. In `Settings → Usage`, confirm that your plan includes a Claude Code allowance and that usage credits are off. For an institutional seat, check with the account owner. Pause if either check is uncertain.
 
@@ -1467,7 +1473,7 @@ Use development material when these comparisons will guide selection of a prompt
 
 <!-- prompt:llm-sensitivity -->
 ::: {#request-llm-sensitivity .prompt}
-> Using the agreed comparisons, keep the research question and category definitions fixed while varying prompt wording, example order, LLM choice, or generation settings. Before a scripted Claude request, verify the subscription sign-in and that no API key overrides it. Ask me to confirm the included Claude Code allowance and that usage credits are off. Pause if either is uncertain. Repeat requests with unchanged settings to assess ordinary run-to-run variation. Report which labels change and how those changes affect the research estimates, including relevant group comparisons. Compare errors where human reference labels are available. Use development material when the comparisons will guide method selection; keep prespecified analyses of final estimates separate. Save every configuration and response. Do not select a method because it produces a preferred research finding, and do not interpret stable labels as evidence of accuracy.
+> Before opening or sending study material, ask me to confirm that the service and account for each LLM may receive it. Before a scripted Claude request, verify the subscription sign-in and that no API key overrides it. Ask me to confirm the included Claude Code allowance and that usage credits are off. Pause if either is uncertain. Using the agreed comparisons, keep the research question and category definitions fixed while varying prompt wording, example order, LLM choice, or generation settings. Repeat requests with unchanged settings to assess ordinary run-to-run variation. Report which labels change and how those changes affect the research estimates, including relevant group comparisons. Compare errors where human reference labels are available. Use development material when the comparisons will guide method selection; keep prespecified analyses of final estimates separate. Save every configuration and response. Do not select a method because it produces a preferred research finding, and do not interpret stable labels as evidence of accuracy.
 :::
 <!-- /prompt:llm-sensitivity -->
 
@@ -1501,7 +1507,7 @@ A fresh run in non-interactive mode can still load global user instructions, mem
 
 <!-- prompt:controlled-llm-runs -->
 ::: {#request-controlled-llm-runs .prompt}
-> Prepare one fresh session in non-interactive mode per case, using the supplied research protocol and fixed instructions. Use `claude -p` with my usual Claude subscription. Before running any cases, check that the command uses my subscription sign-in and that no API key overrides it. Ask me to confirm that the plan includes an allowance and that usage credits are off. Stop if either check is uncertain or the allowance runs out. Check the first trial cases for any reported overage. Give each session its assigned input without conversation history from other cases. Configure and check which files, tools, and services it can access; report any access you cannot verify. Run a few cases through requesting and saving responses before launching the full collection. Save each case's inputs, raw response, failures, retries, LLM identifiers, and settings. Keep response collection separate from analysis so the saved outputs can be analyzed again without new LLM calls.
+> Before opening or sending study material, ask me to confirm that the service and account for each LLM may receive it. Prepare one fresh session in non-interactive mode per case, using the supplied research protocol and fixed instructions. Use `claude -p` with my usual Claude subscription. Before running any cases, check that the command uses my subscription sign-in and that no API key overrides it. Ask me to confirm that the plan includes an allowance and that usage credits are off. Stop if either check is uncertain or the allowance runs out. Check the first trial cases for any reported overage. Give each session its assigned input without conversation history from other cases. Configure and check which files, tools, and services it can access; report any access you cannot verify. Run a few cases through requesting and saving responses before launching the full collection. Save each case's inputs, raw response, failures, retries, LLM identifiers, and settings. Keep response collection separate from analysis so the saved outputs can be analyzed again without new LLM calls.
 :::
 <!-- /prompt:controlled-llm-runs -->
 
@@ -1539,13 +1545,13 @@ An LLM's *weights* are numerical values learned during training. An *open-weight
 
 Using a hosted LLM sends the interview text to the provider's computers. A promise not to train on it does not settle retention or deletion policies; [Chapter 3: Know where your data goes](#data-chain-of-custody) explains how to assess those arrangements. Synthetic records can help develop the labeling code, but the actual interview text must reach the LLM that labels it. Open weights used through someone else's hosted service still send inputs to that provider.
 
-With local processing, have the agent also check whether tools, connected services, or backups send research material elsewhere, and where logs and caches retain copies. Choosing local hardware controls the LLM's location; the rest of the workflow still needs to match the study's data requirements.
+Even when the labeling LLM runs locally, pasting an excerpt into a hosted agent conversation or letting its tools read the excerpt can send it to the provider. Check which tools, connected services, and backups can transfer research material and where logs and caches retain copies. Choosing local hardware controls the LLM's location; the rest of the workflow still needs to match the study's data requirements.
 
 ## Choose an LLM for the task and hardware {#choose-for-the-task-and-available-hardware}
 
-Ask the agent to compare candidate LLMs, taking into account the research workload and available computing resources. Include the types of inputs: a text-only LLM cannot directly interpret an audio recording or image. For labeling, the main question is how well each candidate applies the rubric. If an agent will use the LLM to operate tools, its support for tool requests also matters.
+Ask the agent to compare candidate LLMs, taking into account the research workload and available computing resources. Include the types of inputs: a text-only LLM cannot directly interpret an audio recording or image. For labeling, the main question is how well each candidate applies the rubric. Review errors involving protected excerpts yourself in the study’s approved environment or with someone authorized to read them. If an agent will use the LLM to operate tools, its support for tool requests also matters.
 
-| Requirement | What the agent should establish |
+| Requirement | What to check |
 |:------------|:--------------------------------------|
 | Research performance | Errors on development examples, including consequential mistakes and cases needing human review. Confirm the selected configuration on held-out cases. |
 | Inputs and outputs | Support for the material and its length, and reliable *structured output*: responses with specified fields, such as an excerpt identifier and label. |
@@ -1612,9 +1618,11 @@ For example, Qwen names an LLM family, [`MLX LM`](https://github.com/ml-explore/
 
 ## Check whether fine-tuning helps {#evaluate-adapted-model}
 
-For the interview study, the question is whether fine-tuning improves labeling enough to justify preparing training data and maintaining an adapted LLM. Ask the agent to compare it with a *baseline*: the original LLM using the best prompt developed for the task.
+For the interview study, the question is whether fine-tuning improves labeling enough to justify preparing training data and maintaining an adapted LLM. Use the original LLM with the best prompt developed for the task as the *baseline* for comparison.
 
-Training examples supply the material used to learn the adjustments; development examples support choosing candidate versions and settings. Once those choices are fixed, the agent should compare the original and adapted LLMs on the same untouched test cases, without supplying their human labels to either LLM. If errors on that test lead you to revise the prompt or train the LLM further, evaluate the revised method on interviews from a fresh group of participants. [Chapter 16: Use LLM outputs as research data](#evaluate-llm-labeling) explains how to separate the material and evaluate the labels.
+Training examples supply the material used to learn the adjustments. Use development examples to choose versions and settings. Once those choices are fixed, run both LLMs on the same held-out interview excerpts in the study’s approved environment. Each LLM receives the excerpt text without its human label. Save both sets of predictions before scoring them. If you revise the method after seeing the test results, evaluate it on interviews from a fresh group of participants. [Chapter 16](#evaluate-llm-labeling) explains how to separate the material.
+
+Ask the agent to write a scoring script in your usual analysis language, such as R or Python, and test it with invented labels. The script needs only the excerpt IDs, the two sets of predicted labels, and the human labels. Have it match the labels by ID and report which errors fine-tuning corrected or introduced. Open the [Terminal app](https://iqss.github.io/dss-agentic-toolkit/chapters/terminal-agents.html) outside the agent conversation and run the command the agent prepared from the project folder. For example, if the project uses `just`, the command might be `just score-labels`. Review any protected passages locally. The companion guide, *Extending Your Agent’s Toolkit*, [walks through local labeling](https://iqss.github.io/dss-agentic-toolkit/chapters/local-models.html#run-the-research-task).
 
 The comparison should show whether fine-tuning reduces errors important to the study and how those changes affect the research estimates. Remaining human review and the costs of preparing examples, training, and generating responses also matter when deciding whether to adopt the adapted LLM. Better agreement with human labels does not resolve a poorly defined research category.
 
@@ -2589,12 +2597,12 @@ Explanation and checks: [Chapter 16: Use LLM outputs as research data](#request-
 ::: {.keep-together}
 ### Assess sensitivity to prompts and LLMs {#bank-llm-sensitivity .unlisted}
 
-Point the agent to: the fixed research question and rubric, agreed variations to compare, designated development or final-analysis material, and the code producing research estimates.
+Point the agent to: the fixed research question and rubric, agreed variations to compare, development or final-analysis material approved for the services and accounts being compared, and the code producing research estimates.
 
 Explanation and checks: [Chapter 16: Use LLM outputs as research data](#request-llm-sensitivity).
 
 ::: {.prompt}
-> Using the agreed comparisons, keep the research question and category definitions fixed while varying prompt wording, example order, LLM choice, or generation settings. Before a scripted Claude request, verify the subscription sign-in and that no API key overrides it. Ask me to confirm the included Claude Code allowance and that usage credits are off. Pause if either is uncertain. Repeat requests with unchanged settings to assess ordinary run-to-run variation. Report which labels change and how those changes affect the research estimates, including relevant group comparisons. Compare errors where human reference labels are available. Use development material when the comparisons will guide method selection; keep prespecified analyses of final estimates separate. Save every configuration and response. Do not select a method because it produces a preferred research finding, and do not interpret stable labels as evidence of accuracy.
+> Before opening or sending study material, ask me to confirm that the service and account for each LLM may receive it. Before a scripted Claude request, verify the subscription sign-in and that no API key overrides it. Ask me to confirm the included Claude Code allowance and that usage credits are off. Pause if either is uncertain. Using the agreed comparisons, keep the research question and category definitions fixed while varying prompt wording, example order, LLM choice, or generation settings. Repeat requests with unchanged settings to assess ordinary run-to-run variation. Report which labels change and how those changes affect the research estimates, including relevant group comparisons. Compare errors where human reference labels are available. Use development material when the comparisons will guide method selection; keep prespecified analyses of final estimates separate. Save every configuration and response. Do not select a method because it produces a preferred research finding, and do not interpret stable labels as evidence of accuracy.
 :::
 
 :::
@@ -2602,12 +2610,12 @@ Explanation and checks: [Chapter 16: Use LLM outputs as research data](#request-
 ::: {.keep-together}
 ### Run research tasks in non-interactive mode {#bank-controlled-llm-runs .unlisted}
 
-Point the agent to: the research protocol, fixed instructions, assigned input for each case, and permitted files, tools, and services.
+Point the agent to: the research protocol, fixed instructions, case inputs approved for the chosen service and account, and permitted files, tools, and services.
 
 Explanation and checks: [Chapter 16: Use LLM outputs as research data](#request-controlled-llm-runs).
 
 ::: {.prompt}
-> Prepare one fresh session in non-interactive mode per case, using the supplied research protocol and fixed instructions. Use `claude -p` with my usual Claude subscription. Before running any cases, check that the command uses my subscription sign-in and that no API key overrides it. Ask me to confirm that the plan includes an allowance and that usage credits are off. Stop if either check is uncertain or the allowance runs out. Check the first trial cases for any reported overage. Give each session its assigned input without conversation history from other cases. Configure and check which files, tools, and services it can access; report any access you cannot verify. Run a few cases through requesting and saving responses before launching the full collection. Save each case's inputs, raw response, failures, retries, LLM identifiers, and settings. Keep response collection separate from analysis so the saved outputs can be analyzed again without new LLM calls.
+> Before opening or sending study material, ask me to confirm that the service and account for each LLM may receive it. Prepare one fresh session in non-interactive mode per case, using the supplied research protocol and fixed instructions. Use `claude -p` with my usual Claude subscription. Before running any cases, check that the command uses my subscription sign-in and that no API key overrides it. Ask me to confirm that the plan includes an allowance and that usage credits are off. Stop if either check is uncertain or the allowance runs out. Check the first trial cases for any reported overage. Give each session its assigned input without conversation history from other cases. Configure and check which files, tools, and services it can access; report any access you cannot verify. Run a few cases through requesting and saving responses before launching the full collection. Save each case's inputs, raw response, failures, retries, LLM identifiers, and settings. Keep response collection separate from analysis so the saved outputs can be analyzed again without new LLM calls.
 :::
 
 :::

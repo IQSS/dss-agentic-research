@@ -154,14 +154,14 @@
       "chapter": 16,
       "title": "Assess sensitivity to prompts and LLMs",
       "group": "llm",
-      "inputs": "the fixed research question and rubric, agreed variations to compare, designated development or final-analysis material, and the code producing research estimates."
+      "inputs": "the fixed research question and rubric, agreed variations to compare, development or final-analysis material approved for the services and accounts being compared, and the code producing research estimates."
     },
     {
       "id": "controlled-llm-runs",
       "chapter": 16,
       "title": "Run research tasks in non-interactive mode",
       "group": "llm",
-      "inputs": "the research protocol, fixed instructions, assigned input for each case, and permitted files, tools, and services."
+      "inputs": "the research protocol, fixed instructions, case inputs approved for the chosen service and account, and permitted files, tools, and services."
     },
     {
       "id": "trace-manuscript",

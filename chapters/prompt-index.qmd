@@ -313,12 +313,12 @@ Explanation and checks: [Chapter 16: Use LLM outputs as research data](#request-
 ::: {.keep-together}
 ### Assess sensitivity to prompts and LLMs {#bank-llm-sensitivity .unlisted}
 
-Point the agent to: the fixed research question and rubric, agreed variations to compare, designated development or final-analysis material, and the code producing research estimates.
+Point the agent to: the fixed research question and rubric, agreed variations to compare, development or final-analysis material approved for the services and accounts being compared, and the code producing research estimates.
 
 Explanation and checks: [Chapter 16: Use LLM outputs as research data](#request-llm-sensitivity).
 
 ::: {.prompt}
-> Using the agreed comparisons, keep the research question and category definitions fixed while varying prompt wording, example order, LLM choice, or generation settings. Before a scripted Claude request, verify the subscription sign-in and that no API key overrides it. Ask me to confirm the included Claude Code allowance and that usage credits are off. Pause if either is uncertain. Repeat requests with unchanged settings to assess ordinary run-to-run variation. Report which labels change and how those changes affect the research estimates, including relevant group comparisons. Compare errors where human reference labels are available. Use development material when the comparisons will guide method selection; keep prespecified analyses of final estimates separate. Save every configuration and response. Do not select a method because it produces a preferred research finding, and do not interpret stable labels as evidence of accuracy.
+> Before opening or sending study material, ask me to confirm that the service and account for each LLM may receive it. Before a scripted Claude request, verify the subscription sign-in and that no API key overrides it. Ask me to confirm the included Claude Code allowance and that usage credits are off. Pause if either is uncertain. Using the agreed comparisons, keep the research question and category definitions fixed while varying prompt wording, example order, LLM choice, or generation settings. Repeat requests with unchanged settings to assess ordinary run-to-run variation. Report which labels change and how those changes affect the research estimates, including relevant group comparisons. Compare errors where human reference labels are available. Use development material when the comparisons will guide method selection; keep prespecified analyses of final estimates separate. Save every configuration and response. Do not select a method because it produces a preferred research finding, and do not interpret stable labels as evidence of accuracy.
 :::
 
 :::
@@ -326,12 +326,12 @@ Explanation and checks: [Chapter 16: Use LLM outputs as research data](#request-
 ::: {.keep-together}
 ### Run research tasks in non-interactive mode {#bank-controlled-llm-runs .unlisted}
 
-Point the agent to: the research protocol, fixed instructions, assigned input for each case, and permitted files, tools, and services.
+Point the agent to: the research protocol, fixed instructions, case inputs approved for the chosen service and account, and permitted files, tools, and services.
 
 Explanation and checks: [Chapter 16: Use LLM outputs as research data](#request-controlled-llm-runs).
 
 ::: {.prompt}
-> Prepare one fresh session in non-interactive mode per case, using the supplied research protocol and fixed instructions. Use `claude -p` with my usual Claude subscription. Before running any cases, check that the command uses my subscription sign-in and that no API key overrides it. Ask me to confirm that the plan includes an allowance and that usage credits are off. Stop if either check is uncertain or the allowance runs out. Check the first trial cases for any reported overage. Give each session its assigned input without conversation history from other cases. Configure and check which files, tools, and services it can access; report any access you cannot verify. Run a few cases through requesting and saving responses before launching the full collection. Save each case's inputs, raw response, failures, retries, LLM identifiers, and settings. Keep response collection separate from analysis so the saved outputs can be analyzed again without new LLM calls.
+> Before opening or sending study material, ask me to confirm that the service and account for each LLM may receive it. Prepare one fresh session in non-interactive mode per case, using the supplied research protocol and fixed instructions. Use `claude -p` with my usual Claude subscription. Before running any cases, check that the command uses my subscription sign-in and that no API key overrides it. Ask me to confirm that the plan includes an allowance and that usage credits are off. Stop if either check is uncertain or the allowance runs out. Check the first trial cases for any reported overage. Give each session its assigned input without conversation history from other cases. Configure and check which files, tools, and services it can access; report any access you cannot verify. Run a few cases through requesting and saving responses before launching the full collection. Save each case's inputs, raw response, failures, retries, LLM identifiers, and settings. Keep response collection separate from analysis so the saved outputs can be analyzed again without new LLM calls.
 :::
 
 :::

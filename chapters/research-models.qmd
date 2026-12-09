@@ -22,13 +22,13 @@ An LLM's *weights* are numerical values learned during training. An *open-weight
 
 Using a hosted LLM sends the interview text to the provider's computers. A promise not to train on it does not settle retention or deletion policies; [Chapter 3: Know where your data goes](#data-chain-of-custody) explains how to assess those arrangements. Synthetic records can help develop the labeling code, but the actual interview text must reach the LLM that labels it. Open weights used through someone else's hosted service still send inputs to that provider.
 
-With local processing, have the agent also check whether tools, connected services, or backups send research material elsewhere, and where logs and caches retain copies. Choosing local hardware controls the LLM's location; the rest of the workflow still needs to match the study's data requirements.
+Even when the labeling LLM runs locally, pasting an excerpt into a hosted agent conversation or letting its tools read the excerpt can send it to the provider. Check which tools, connected services, and backups can transfer research material and where logs and caches retain copies. Choosing local hardware controls the LLM's location; the rest of the workflow still needs to match the study's data requirements.
 
 ## Choose an LLM for the task and hardware {#choose-for-the-task-and-available-hardware}
 
-Ask the agent to compare candidate LLMs, taking into account the research workload and available computing resources. Include the types of inputs: a text-only LLM cannot directly interpret an audio recording or image. For labeling, the main question is how well each candidate applies the rubric. If an agent will use the LLM to operate tools, its support for tool requests also matters.
+Ask the agent to compare candidate LLMs, taking into account the research workload and available computing resources. Include the types of inputs: a text-only LLM cannot directly interpret an audio recording or image. For labeling, the main question is how well each candidate applies the rubric. Review errors involving protected excerpts yourself in the study’s approved environment or with someone authorized to read them. If an agent will use the LLM to operate tools, its support for tool requests also matters.
 
-| Requirement | What the agent should establish |
+| Requirement | What to check |
 |:------------|:--------------------------------------|
 | Research performance | Errors on development examples, including consequential mistakes and cases needing human review. Confirm the selected configuration on held-out cases. |
 | Inputs and outputs | Support for the material and its length, and reliable *structured output*: responses with specified fields, such as an excerpt identifier and label. |
@@ -95,9 +95,11 @@ For example, Qwen names an LLM family, [`MLX LM`](https://github.com/ml-explore/
 
 ## Check whether fine-tuning helps {#evaluate-adapted-model}
 
-For the interview study, the question is whether fine-tuning improves labeling enough to justify preparing training data and maintaining an adapted LLM. Ask the agent to compare it with a *baseline*: the original LLM using the best prompt developed for the task.
+For the interview study, the question is whether fine-tuning improves labeling enough to justify preparing training data and maintaining an adapted LLM. Use the original LLM with the best prompt developed for the task as the *baseline* for comparison.
 
-Training examples supply the material used to learn the adjustments; development examples support choosing candidate versions and settings. Once those choices are fixed, the agent should compare the original and adapted LLMs on the same untouched test cases, without supplying their human labels to either LLM. If errors on that test lead you to revise the prompt or train the LLM further, evaluate the revised method on interviews from a fresh group of participants. [Chapter 16: Use LLM outputs as research data](#evaluate-llm-labeling) explains how to separate the material and evaluate the labels.
+Training examples supply the material used to learn the adjustments. Use development examples to choose versions and settings. Once those choices are fixed, run both LLMs on the same held-out interview excerpts in the study’s approved environment. Each LLM receives the excerpt text without its human label. Save both sets of predictions before scoring them. If you revise the method after seeing the test results, evaluate it on interviews from a fresh group of participants. [Chapter 16](#evaluate-llm-labeling) explains how to separate the material.
+
+Ask the agent to write a scoring script in your usual analysis language, such as R or Python, and test it with invented labels. The script needs only the excerpt IDs, the two sets of predicted labels, and the human labels. Have it match the labels by ID and report which errors fine-tuning corrected or introduced. Open the [Terminal app](https://iqss.github.io/dss-agentic-toolkit/chapters/terminal-agents.html) outside the agent conversation and run the command the agent prepared from the project folder. For example, if the project uses `just`, the command might be `just score-labels`. Review any protected passages locally. The companion guide, *Extending Your Agent’s Toolkit*, [walks through local labeling](https://iqss.github.io/dss-agentic-toolkit/chapters/local-models.html#run-the-research-task).
 
 The comparison should show whether fine-tuning reduces errors important to the study and how those changes affect the research estimates. Remaining human review and the costs of preparing examples, training, and generating responses also matter when deciding whether to adopt the adapted LLM. Better agreement with human labels does not resolve a poorly defined research category.
 
