@@ -27,6 +27,10 @@ In the `Code` tab, open the environment menu beside the project folder and make 
 
 Even with `This computer` selected, the LLM runs on Anthropic’s servers. When the agent supplies project content to the LLM, it sends that information to Anthropic. [Chapter 3: Know where your data goes](#research-limits) explains what this means for your research data.
 
+*Projects* is an option in the Claude app’s Code tab sidebar. It lets you give Claude Code several related tasks in one conversation. Claude can start a separate session, called a *thread*, for each task. The Overview panel beside the conversation shows which threads are running, which need your input, and which have finished. *Projects* can be useful when you want a task to keep running in the cloud after you close your laptop or turn off your computer.[^first-session-projects]
+
+[^first-session-projects]: Anthropic, [“Let Claude coordinate ongoing work with Projects”](https://code.claude.com/docs/en/claude-projects).
+
 The illustration below shows the `Code` tab. [Hover over a numbered control to read its explanation. On a touchscreen, tap the number; with a keyboard, use the Tab key. You can enlarge the illustration or read all the explanations below it.]{.web-only}
 
 ![](figures/claude-code-app.svg){.interactive-app .tall fig-alt="The Code tab in Claude’s desktop app, with numbered controls for the Code view, Sessions, the project folder, execution environment, task, model, effort, permissions, usage, account, and settings." above="8pt" below="8pt"}

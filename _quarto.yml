@@ -158,6 +158,7 @@ anchor-map:
   "bank-trace-manuscript": /chapters/prompt-index.qmd#bank-trace-manuscript
   "build-two-implementations-separately": /chapters/checking-analysis.qmd#build-two-implementations-separately
   "check-execution-before-scaling-up": /chapters/research-workflows.qmd#check-execution-before-scaling-up
+  "check-what-your-project-permits": /chapters/research-limits.qmd#check-what-your-project-permits
   "checking-analysis": /chapters/checking-analysis.qmd
   "choose-for-the-task-and-available-hardware": /chapters/research-models.qmd#choose-for-the-task-and-available-hardware
   "choose-how-actions-are-approved": /chapters/directing-work.qmd#choose-how-actions-are-approved

@@ -81,11 +81,11 @@ Estimates and intervals are in grams. The intervals below are rounded to one dec
 | Age 28 | -31.978065 | -31.978065 | -74.9 to 10.9 |
 | Age 36 | -28.848003 | -28.848003 | -90.7 to 33.0 |
 
-Across the contrasts, standard errors, and interval endpoints, the largest absolute difference was 3e-12, below the prespecified tolerance of 0.000001. The comparison also checks coefficients, their covariance matrix, and fitted values at full precision. The project download preserves the original specification in `docs/notes/independent-implementation-specification.md`; the current root specification links to it.
+Across the contrasts, standard errors, and interval endpoints, the largest absolute difference was 3e-12, below the prespecified tolerance of 0.000001. The comparison also checks coefficients, their covariance matrix, and fitted values at full precision. The project download includes the shared specification and both sets of estimates.
 
 </details>
 
-Other checks revealed problems that the final numerical agreement does not show. During implementation checking, the `Python` package used to calculate contrasts returned *t*-based confidence intervals by default. Because the specification required intervals based on the normal distribution, the agent calculated those intervals separately from the estimates and standard errors. A separate audit of the `R` input checks found that they accepted ages outside the specified range. Boundary tests exposed that mistake even though the supplied records all passed. The current specification also requires whole hot days in the third trimester; its input checks accept zero and reject 5.5 days. The archived comparison used the specification supplied to both implementers.
+Other checks revealed problems that the final numerical agreement does not show. During implementation checking, the `Python` package used to calculate contrasts returned *t*-based confidence intervals by default. Because the specification required intervals based on the normal distribution, the agent calculated those intervals separately from the estimates and standard errors. A separate audit of the `R` input checks found that they accepted ages outside the specified range. Boundary tests exposed that mistake even though the supplied records all passed. The study counts whole hot days in the third trimester. Both implementations accept zero and 20 days and reject 5.5 days.
 <!-- /example:independent-results -->
 
 ## Keep the comparison with the project
