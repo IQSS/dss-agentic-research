@@ -16,7 +16,8 @@ document.addEventListener('DOMContentLoaded', () => {
     expand.textContent = 'Enlarge illustration'; expand.setAttribute('aria-expanded', 'false');
     const frame = document.createElement('iframe');
     frame.title = 'Explore the controls in Claude Code';
-    frame.src = '/resources/claude-code-app.html'; frame.style.height = '560px';
+    frame.src = new URL('../resources/claude-code-app.html', image.src).href;
+    frame.style.height = '560px';
     const setTheme = () => frame.contentWindow?.postMessage({
       type:'claude-app-theme',
       light:!document.body.classList.contains('quarto-dark')
