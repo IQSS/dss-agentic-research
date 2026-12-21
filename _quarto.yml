@@ -39,6 +39,7 @@ project:
   output-dir: _site
   post-render:
     - python3 -B _accessibility.py
+    - python3 -B scripts/write-text-sitemap.py
   pre-render:
     - python3 -B scripts/build-landing-contents.py
   resources:
